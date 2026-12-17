@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8" />
+  <title>Vánoční gastro-poukaz 50/50 — Filema vs. U Matěje (pro Žabičku Evičku)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600;1,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    @page {
+      size: A4 landscape;
+      margin: 0;
+    }
+    * {
+      box-sizing: border-box;
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+    }
+    body {
+      margin: 0;
+      background: #d8d0c5;
+      font-family: 'Plus Jakarta Sans', -apple-system, sans-serif;
+      color: #1f1a17;
+    }
+    .sheet {
+      width: 297mm;
+      height: 210mm;
+      margin: 0 auto;
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(135deg, #0f3a59 0%, #1c1816 50%, #153928 100%);
+      padding: 8.5mm;
+      display: flex;
+    }
+    @media screen {
+      .sheet {
+        margin: 14px auto;
+        box-shadow: 0 18px 45px rgba(0, 0, 0, 0.28);
+      }
+    }
+
+    .outer-frame {
+      width: 100%;
+      height: 100%;
+      border-radius: 5mm;
+      border: 1.2mm solid #d8ab51;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      background: #fbf7ef;
+      position: relative;
+    }
+
+    /* TOP RIBBON */
+    .top-ribbon {
+      background: linear-gradient(90deg, #10456b 0%, #5b1424 50%, #194732 100%);
+      color: #fff8ea;
+      padding: 4mm 8mm;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 0.9mm solid #d8ab51;
+      flex-shrink: 0;
+    }
+    .top-ribbon .left-tag, .top-ribbon .right-tag {
+      font-size: 8.2pt;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #f6dfaa;
+    }
+    .top-ribbon .center-title {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 20.5pt;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      line-height: 1.05;
+      text-align: center;
+    }
+
+    /* 50/50 SPLIT BODY */
+    .split-body {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      position: relative;
+    }
+
+    .half {
+      padding: 6.5mm 10mm 5.5mm;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+    }
+
+    .half-filema {
+      background:
+        radial-gradient(circle at 18% 15%, rgba(28, 121, 181, 0.12), transparent 55%),
+        linear-gradient(180deg, #f3f9fd 0%, #e5f1f9 100%);
+      padding-right: 30mm;
+      border-right: 0.5mm dashed rgba(180, 134, 48, 0.6);
+    }
+
+    .half-umateje {
+      background:
+        radial-gradient(circle at 82% 15%, rgba(30, 92, 62, 0.13), transparent 55%),
+        linear-gradient(180deg, #f4f9f5 0%, #e6f0e9 100%);
+      padding-left: 30mm;
+    }
+
+    .r-pill {
+      display: inline-block;
+      font-size: 7.8pt;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 1.4mm 3.8mm;
+      border-radius: 99px;
+      margin-bottom: 2mm;
+    }
+    .half-filema .r-pill {
+      background: #145380;
+      color: #ffffff;
+    }
+    .half-umateje .r-pill {
+      background: #1d4d38;
+      color: #f8e5ba;
+    }
+
+    .r-name {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 27pt;
+      font-weight: 700;
+      line-height: 0.98;
+      margin: 0 0 1.2mm;
+    }
+    .half-filema .r-name { color: #0e4166; }
+    .half-umateje .r-name { color: #163d2c; }
+
+    .r-sub {
+      font-size: 8.6pt;
+      font-style: italic;
+      color: #4f4b47;
+      margin: 0 0 3.5mm;
+    }
+
+    /* Photo collage per half */
+    .photo-duo {
+      position: relative;
+      height: 54mm;
+      margin-bottom: 3.5mm;
+    }
+    .photo-main {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 3.5mm;
+      display: block;
+      border: 0.7mm solid #d8ab51;
+    }
+    .photo-inset {
+      position: absolute;
+      bottom: -3mm;
+      width: 25mm;
+      height: 25mm;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 1mm solid #fbf7ef;
+      outline: 0.5mm solid #d8ab51;
+    }
+    .half-filema .photo-inset { left: 3mm; }
+    .half-umateje .photo-inset { right: 3mm; }
+
+    .menu-list {
+      list-style: none;
+      padding: 0;
+      margin: 2mm 0 0;
+      display: grid;
+      gap: 1.8mm;
+    }
+    .menu-list li {
+      font-size: 8.4pt;
+      line-height: 1.34;
+      color: #2c2520;
+      display: flex;
+      align-items: flex-start;
+      gap: 2mm;
+    }
+    .menu-list .dot {
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+    .half-filema .dot { color: #145380; }
+    .half-umateje .dot { color: #1d4d38; }
+
+    .r-foot {
+      font-size: 7.5pt;
+      color: #5d554e;
+      margin-top: 2mm;
+      font-weight: 600;
+    }
+
+    /* CENTER FLOATING MEDALLION WITH QR CODE */
+    .center-medallion {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 52mm;
+      background: linear-gradient(180deg, #fffdf8 0%, #f7ebd2 100%);
+      border: 1.1mm solid #c89535;
+      outline: 1.4mm solid #fbf7ef;
+      border-radius: 5mm;
+      padding: 3.8mm 3.5mm 3.5mm;
+      text-align: center;
+      z-index: 5;
+    }
+    .med-crown {
+      font-size: 11pt;
+      font-weight: 800;
+      color: #6e1629;
+      letter-spacing: 0.06em;
+      margin-bottom: 1.2mm;
+    }
+    .med-vs {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 14.5pt;
+      font-weight: 700;
+      color: #361018;
+      line-height: 1.05;
+      margin-bottom: 2.5mm;
+    }
+    .med-qr-box {
+      background: #ffffff;
+      border: 0.5mm solid rgba(110, 22, 41, 0.3);
+      border-radius: 2.5mm;
+      padding: 2mm;
+      display: inline-block;
+      margin-bottom: 2mm;
+    }
+    .med-qr-box .qr-svg {
+      width: 34mm;
+      height: 34mm;
+      display: block;
+    }
+    .med-cta {
+      font-size: 7.4pt;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #6e1629;
+      line-height: 1.3;
+    }
+    .med-sub {
+      font-size: 6.9pt;
+      color: #5a463c;
+      margin-top: 0.8mm;
+      line-height: 1.3;
+    }
+
+    /* BOTTOM GOLDEN PROMISE STRIP */
+    .bottom-strip {
+      background: linear-gradient(90deg, #3c0e1b 0%, #5a1527 50%, #3c0e1b 100%);
+      color: #fbf5e8;
+      border-top: 0.9mm solid #d8ab51;
+      padding: 4.5mm 10mm;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8mm;
+      flex-shrink: 0;
+    }
+    .promise-text {
+      font-size: 9.2pt;
+      line-height: 1.44;
+    }
+    .promise-text strong {
+      color: #f6dfaa;
+    }
+    .promise-sign {
+      text-align: right;
+      flex-shrink: 0;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 16pt;
+      font-style: italic;
+      color: #f6dfaa;
+      line-height: 1.1;
+    }
+    .promise-sign span {
+      display: block;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-style: normal;
+      font-size: 7.4pt;
+      color: rgba(251, 245, 232, 0.82);
+      margin-top: 1mm;
+    }
+  </style>
+</head>
+<body>
+  <section class="sheet">
+    <div class="outer-frame">
+      <!-- TOP RIBBON -->
+      <header class="top-ribbon">
+        <span class="left-tag">☀️ 50 % Řecké slunce</span>
+        <div class="center-title">🎄 Vánoční poukaz na večeři pro Žabičku Evičku 🐸👑</div>
+        <span class="right-tag">50 % Česká klasika 🌲</span>
+      </header>
+
+      <!-- 50 / 50 SPLIT -->
+      <div class="split-body">
+        <!-- LEFT HALF: FILEMA -->
+        <div class="half half-filema">
+          <div>
+            <span class="r-pill">☀️ Možnost A · Středomoří</span>
+            <h2 class="r-name">FILEMA Greek Cuisine</h2>
+            <p class="r-sub">Kousek slunečného Řecka uprostřed zimy · Praha 5 – Košíře</p>
+
+            <div class="photo-duo">
+              <img class="photo-main" src="../assets/filema-interior.jpg" alt="Interiér řecké restaurace FILEMA" />
+              <img class="photo-inset" src="../assets/filema-dish.jpg" alt="Řecké jídlo ve FILEMA" />
+            </div>
+
+            <ul class="menu-list">
+              <li><span class="dot">✦</span><span><strong>Mezedes &amp; sýry:</strong> Pečená Feta v listovém těstě s medem a sezamem, Tzatziki, Taramas, Fava.</span></li>
+              <li><span class="dot">✦</span><span><strong>Hlavní chody:</strong> Jehněčí Kleftiko v papíru, Moussaka, Seafood Kritharoto s ouzem i čerstvé ryby.</span></li>
+              <li><span class="dot">✦</span><span><strong>Sladká tečka:</strong> Medové Loukoumades s ořechy a skořicí, křupavá Baklava se zmrzlinou.</span></li>
+            </ul>
+          </div>
+          <div class="r-foot">📍 Musílkova 568/35, Praha 5 · filema.cz/restaurace</div>
+        </div>
+
+        <!-- RIGHT HALF: U MATĚJE -->
+        <div class="half half-umateje">
+          <div>
+            <span class="r-pill">🌲 Možnost B · Špičková tradice</span>
+            <h2 class="r-name">Restaurace U Matěje</h2>
+            <p class="r-sub">Poctivá česká a rakousko-uherská kuchyně Jana Punčocháře</p>
+
+            <div class="photo-duo">
+              <img class="photo-main" src="../assets/umateje-table.jpg" alt="Stůl plný dobrot v restauraci U Matěje" />
+              <img class="photo-inset" src="../assets/umateje-garden.jpg" alt="Restaurace U Matěje" />
+            </div>
+
+            <ul class="menu-list">
+              <li><span class="dot">✦</span><span><strong>Legendární předkrmy:</strong> Kapří hranolky s koprovou majonézou, marinovaný losos, tvarůžkový tatarák.</span></li>
+              <li><span class="dot">✦</span><span><strong>Hlavní chody:</strong> Telecí pavouček s houbovo-koprovou omáčkou, konfitovaná kachna, candát na másle.</span></li>
+              <li><span class="dot">✦</span><span><strong>Sladká tečka:</strong> Tvarohové buchty s rumovou omáčkou a zmrzlinou, slavné Karamelové vejce.</span></li>
+            </ul>
+          </div>
+          <div class="r-foot">📍 Na Hanspaulce, Praha 6 · umateje1.cz</div>
+        </div>
+
+        <!-- CENTER FLOATING QR MEDALLION -->
+        <div class="center-medallion">
+          <div class="med-crown">🐸 50 : 50 👑</div>
+          <div class="med-vs">Rozhodne tvůj<br />gastro-kompas!</div>
+          <div class="med-qr-box">
+            <svg class="qr-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 49 49" shape-rendering="crispEdges"><path fill="#ffffff" d="M0 0h49v49H0z"/><path stroke="#000000" d="M4 4.5h7m3 0h2m2 0h3m1 0h2m1 0h1m3 0h1m2 0h1m1 0h3m1 0h7M4 5.5h1m5 0h1m2 0h1m1 0h1m1 0h8m2 0h3m3 0h1m4 0h1m5 0h1M4 6.5h1m1 0h3m1 0h1m2 0h3m1 0h1m1 0h3m1 0h2m1 0h2m3 0h1m2 0h2m2 0h1m1 0h3m1 0h1M4 7.5h1m1 0h3m1 0h1m2 0h1m1 0h5m1 0h1m1 0h2m1 0h1m3 0h3m1 0h2m2 0h1m1 0h3m1 0h1M4 8.5h1m1 0h3m1 0h1m1 0h2m1 0h1m2 0h2m3 0h1m3 0h1m2 0h3m1 0h2m2 0h1m1 0h3m1 0h1M4 9.5h1m5 0h1m2 0h2m2 0h1m1 0h3m1 0h3m3 0h1m3 0h1m1 0h2m1 0h1m5 0h1M4 10.5h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7M12 11.5h1m1 0h1m1 0h1m1 0h1m2 0h4m2 0h3m1 0h3M6 12.5h2m2 0h4m2 0h2m2 0h2m1 0h2m1 0h1m3 0h9m1 0h1M4 13.5h1m1 0h3m4 0h1m5 0h1m1 0h3m2 0h5m1 0h1m1 0h5m1 0h1m1 0h3M7 14.5h1m1 0h2m1 0h1m6 0h2m1 0h1m3 0h1m1 0h1m1 0h1m1 0h1m4 0h2m3 0h2M6 15.5h1m2 0h1m5 0h2m1 0h1m1 0h1m1 0h1m3 0h4m6 0h2m1 0h1m3 0h1M5 16.5h7m2 0h1m4 0h1m2 0h3m2 0h1m1 0h7m1 0h1m3 0h3M7 17.5h2m2 0h1m3 0h4m1 0h1m2 0h1m2 0h2m1 0h2m2 0h1m7 0h2m1 0h1M4 18.5h4m1 0h2m1 0h4m3 0h1m1 0h4m2 0h2m1 0h1m2 0h1m4 0h3m2 0h2M4 19.5h2m11 0h1m1 0h1m3 0h2m1 0h1m4 0h1m3 0h2m1 0h4M6 20.5h1m1 0h7m1 0h2m1 0h1m3 0h2m1 0h1m2 0h1m2 0h1m1 0h3m3 0h1M4 21.5h4m3 0h2m1 0h2m1 0h1m6 0h1m1 0h1m2 0h1m1 0h1m1 0h1m2 0h2m1 0h1m2 0h1M5 22.5h3m1 0h3m3 0h4m2 0h1m1 0h1m1 0h3m2 0h4m3 0h2m1 0h1m1 0h1M4 23.5h2m3 0h1m2 0h2m1 0h2m3 0h1m1 0h5m1 0h5m2 0h1m1 0h1m1 0h1m1 0h2m1 0h1M8 24.5h3m2 0h3m2 0h1m1 0h1m1 0h2m1 0h2m2 0h4m1 0h5m1 0h3M4 25.5h1m1 0h2m3 0h8m3 0h3m1 0h5m3 0h3m1 0h1m1 0h2m1 0h2M7 26.5h12m1 0h1m5 0h4m2 0h3m1 0h3m2 0h3M4 27.5h1m2 0h1m1 0h1m1 0h3m3 0h1m2 0h1m1 0h3m1 0h4m1 0h1m3 0h1m1 0h3m3 0h2M4 28.5h1m3 0h1m1 0h1m1 0h2m1 0h1m5 0h1m2 0h2m1 0h1m2 0h1m2 0h1m1 0h1m5 0h3M4 29.5h3m4 0h1m4 0h1m6 0h1m3 0h1m1 0h4m2 0h2m1 0h1m2 0h2m1 0h1M4 30.5h3m3 0h1m1 0h6m1 0h2m1 0h2m1 0h2m1 0h2m2 0h6m1 0h3m1 0h2M5 31.5h1m1 0h3m2 0h4m1 0h1m2 0h1m1 0h1m1 0h3m5 0h1m1 0h5m1 0h2M4 32.5h1m3 0h3m1 0h1m3 0h2m2 0h6m1 0h1m2 0h2m2 0h2m1 0h5m1 0h1M6 33.5h2m1 0h1m1 0h2m4 0h3m1 0h3m2 0h5m2 0h1m1 0h1m2 0h2M4 34.5h1m1 0h1m1 0h1m1 0h1m3 0h2m1 0h2m5 0h1m1 0h4m3 0h2m1 0h3M9 35.5h1m5 0h1m1 0h2m1 0h2m3 0h1m1 0h2m2 0h4m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1M5 36.5h3m1 0h2m1 0h1m3 0h2m1 0h1m1 0h1m2 0h2m3 0h16M12 37.5h1m3 0h2m1 0h2m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m3 0h3m3 0h3m1 0h1M4 38.5h7m1 0h1m2 0h2m1 0h3m1 0h3m1 0h5m1 0h2m1 0h2m1 0h1m1 0h2m1 0h1M4 39.5h1m5 0h1m2 0h2m3 0h1m3 0h1m2 0h2m5 0h1m1 0h1m1 0h1m3 0h1m2 0h1M4 40.5h1m1 0h3m1 0h1m3 0h2m3 0h1m1 0h2m1 0h2m1 0h1m3 0h1m2 0h1m1 0h5m1 0h3M4 41.5h1m1 0h3m1 0h1m1 0h1m1 0h1m1 0h3m1 0h2m1 0h1m2 0h1m1 0h2m1 0h6m3 0h1m1 0h3M4 42.5h1m1 0h3m1 0h1m1 0h1m3 0h3m2 0h1m2 0h1m1 0h1m1 0h1m5 0h1m4 0h1m1 0h2m1 0h1M4 43.5h1m5 0h1m2 0h1m1 0h1m3 0h6m3 0h4m4 0h1m3 0h2m1 0h1M4 44.5h7m2 0h1m1 0h2m1 0h4m1 0h1m3 0h1m1 0h1m1 0h1m2 0h3m6 0h1"/></svg>
+          </div>
+          <div class="med-cta">Naskenuj QR kód</div>
+          <div class="med-sub">50 vtipných otázek o cestování, horách, přírodě, literatuře &amp; jídle</div>
+        </div>
+      </div>
+
+      <!-- BOTTOM GOLDEN PROMISE -->
+      <footer class="bottom-strip">
+        <div class="promise-text">
+          <strong>Kam tě pozvu, Žabičko Evičko?</strong> Nech rozhodnout velký 50otázkový test! Vyhodnotí ti vítěznou restauraci
+          i 3chodové menu přesně podle tvé chuti. <strong>A když už to zvládneš až na konec — Zdeněk to celé platí, tak si dej pořádně do nosu za odměnu! 🥂</strong>
+        </div>
+        <div class="promise-sign">
+          Veselé Vánoce, lásko!
+          <span>S láskou Zdeněk · Platí kdykoliv si vybereš</span>
+        </div>
+      </footer>
+    </div>
+  </section>
+</body>
+</html>

@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vánoční dárky pro Žabičku Evičku 🎄🐸👑</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 24px 16px;
+      font-family: 'Plus Jakarta Sans', -apple-system, sans-serif;
+      color: #fbf6ec;
+      background:
+        radial-gradient(circle at 20% 20%, rgba(214, 169, 82, 0.18), transparent 45%),
+        linear-gradient(155deg, #1b382c 0%, #170d16 55%, #2b0d18 100%);
+    }
+    .box {
+      max-width: 680px;
+      width: 100%;
+      text-align: center;
+    }
+    .badge {
+      display: inline-block;
+      padding: 6px 15px;
+      border-radius: 999px;
+      background: rgba(242, 216, 155, 0.14);
+      border: 1px solid rgba(242, 216, 155, 0.4);
+      color: #f2d89b;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+    h1 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(2.2rem, 6vw, 3.4rem);
+      margin: 0 0 12px;
+      line-height: 1.08;
+    }
+    p.lead {
+      margin: 0 auto 28px;
+      max-width: 520px;
+      color: rgba(251, 246, 236, 0.82);
+      line-height: 1.6;
+    }
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+    }
+    a.gift {
+      display: block;
+      text-align: left;
+      text-decoration: none;
+      background: rgba(251, 246, 236, 0.96);
+      color: #241418;
+      padding: 24px;
+      border-radius: 20px;
+      border: 1.5px solid rgba(214, 169, 82, 0.5);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+    a.gift:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.45);
+    }
+    .gift .icon { font-size: 2rem; margin-bottom: 10px; }
+    .gift h2 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.7rem;
+      margin: 0 0 8px;
+      color: #490d1b;
+    }
+    .gift p {
+      margin: 0 0 14px;
+      font-size: 0.92rem;
+      line-height: 1.5;
+      color: #5b454b;
+    }
+    .gift .cta {
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: #1d4d3a;
+    }
+    footer {
+      margin-top: 28px;
+      font-size: 0.84rem;
+      color: rgba(251, 246, 236, 0.6);
+    }
+  </style>
+</head>
+<body>
+  <main class="box">
+    <div class="badge">🎄 Veselé Vánoce 🐸👑</div>
+    <h1>Vánoční dárky pro Žabičku Evičku</h1>
+    <p class="lead">Dva malé digitální klíče k tvým dvěma vánočním poukazům — stačí vybrat, kam se chceš podívat jako první.</p>
+    <div class="cards">
+      <a class="gift" href="./hana/">
+        <div class="icon">🎭⏳</div>
+        <h2>Operace HANA</h2>
+        <p>Živý odpočet do 15. v měsíci v 10:00, alarm do kalendáře a tlačítko na pošťouchnutí Zdeňka pro vstupenky do Divadla na Vinohradech.</p>
+        <span class="cta">Otevřít hlídacího psa →</span>
+      </a>
+      <a class="gift" href="./vecere/">
+        <div class="icon">🍽️🧭</div>
+        <h2>Gastro-kompas 50/50</h2>
+        <p>50 vtipných otázek o cestování, horách, literatuře a chutích, které rozhodnou mezi řeckou Filemou a restaurací U Matěje.</p>
+        <span class="cta">Spustit velký test →</span>
+      </a>
+    </div>
+    <footer>S láskou připravil Zdeněk ✨</footer>
+  </main>
+</body>
+</html>

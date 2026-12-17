@@ -1,0 +1,1322 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Velký gastro-kompas pro Žabičku Evičku — Filema vs. U Matěje</title>
+  <meta name="description" content="50 vtipných vánočních otázek, které rozhodnou, jestli vyrazíme na večeři do řecké restaurace Filema nebo k Janu Punčochářovi U Matěje." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --aegean: #155683;
+      --aegean-light: #e7f2fa;
+      --czech: #1e4d38;
+      --czech-light: #e9f3ee;
+      --burgundy: #6e1629;
+      --gold: #d5a54a;
+      --gold-soft: #f5e6c4;
+      --cream: #fbf7ef;
+      --ink: #1f1b18;
+      --ink-soft: #5c534c;
+      --radius: 22px;
+      --shadow: 0 22px 54px rgba(10, 14, 18, 0.35);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 12% 14%, rgba(21, 86, 131, 0.52), transparent 46%),
+        radial-gradient(circle at 88% 18%, rgba(30, 77, 56, 0.58), transparent 48%),
+        linear-gradient(155deg, #102537 0%, #16221e 50%, #1c1215 100%);
+      padding: 20px 14px 56px;
+    }
+
+    .wrap {
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    .topbar {
+      text-align: center;
+      color: #fbf7ef;
+      margin-bottom: 18px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 15px;
+      border-radius: 999px;
+      background: rgba(245, 230, 196, 0.14);
+      border: 1px solid rgba(245, 230, 196, 0.35);
+      color: #f6dfaa;
+      font-size: 12.5px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    .topbar h1 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(2rem, 6vw, 3.1rem);
+      line-height: 1.06;
+      margin: 0 0 8px;
+    }
+
+    .topbar p {
+      margin: 0 auto;
+      max-width: 560px;
+      font-size: 0.95rem;
+      line-height: 1.55;
+      color: rgba(251, 247, 239, 0.84);
+    }
+
+    .card {
+      background: var(--cream);
+      border-radius: var(--radius);
+      border: 1.5px solid rgba(213, 165, 74, 0.45);
+      box-shadow: var(--shadow);
+      padding: 26px 24px;
+    }
+
+    /* Intro screen */
+    .duel-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin: 18px 0 22px;
+    }
+    .duel-box {
+      border-radius: 16px;
+      padding: 16px;
+      border: 1px solid rgba(0, 0, 0, 0.08);
+    }
+    .duel-box.greece {
+      background: linear-gradient(160deg, #edf6fc, #dfeef9);
+      border-color: rgba(21, 86, 131, 0.25);
+    }
+    .duel-box.czech {
+      background: linear-gradient(160deg, #eef6f1, #dfeee6);
+      border-color: rgba(30, 77, 56, 0.25);
+    }
+    .duel-box h3 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.45rem;
+      margin: 0 0 6px;
+    }
+    .duel-box.greece h3 { color: var(--aegean); }
+    .duel-box.czech h3 { color: var(--czech); }
+    .duel-box p {
+      margin: 0;
+      font-size: 0.86rem;
+      line-height: 1.5;
+      color: var(--ink-soft);
+    }
+
+    .intro-note {
+      background: #f3ead8;
+      border-left: 4px solid var(--gold);
+      border-radius: 12px;
+      padding: 13px 15px;
+      font-size: 0.92rem;
+      line-height: 1.55;
+      margin-bottom: 20px;
+    }
+
+    /* Quiz screen */
+    .progress-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+    .chapter-tag {
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      color: var(--burgundy);
+      background: rgba(110, 22, 41, 0.09);
+      padding: 5px 12px;
+      border-radius: 999px;
+    }
+    .q-counter {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--ink-soft);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .bar-track {
+      height: 10px;
+      background: #e9dfcd;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 18px;
+    }
+    .bar-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--aegean), var(--gold), var(--czech));
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    .milestone-banner {
+      display: none;
+      background: linear-gradient(135deg, #244b3a, #17364f);
+      color: #fffaf0;
+      border-radius: 14px;
+      padding: 12px 15px;
+      font-size: 0.9rem;
+      line-height: 1.45;
+      margin-bottom: 16px;
+      border: 1px solid rgba(213, 165, 74, 0.55);
+    }
+    .milestone-banner.show { display: block; }
+
+    .q-text {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(1.55rem, 4.5vw, 2.05rem);
+      line-height: 1.2;
+      margin: 0 0 18px;
+      color: #1f1410;
+    }
+
+    .options {
+      display: grid;
+      gap: 11px;
+    }
+
+    .opt-btn {
+      appearance: none;
+      width: 100%;
+      text-align: left;
+      background: #fffdf9;
+      border: 1.5px solid rgba(31, 27, 24, 0.14);
+      border-radius: 15px;
+      padding: 14px 16px;
+      font-family: inherit;
+      font-size: 0.96rem;
+      line-height: 1.45;
+      color: var(--ink);
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      transition: border-color 0.15s ease, background 0.15s ease, transform 0.12s ease;
+    }
+    .opt-btn:hover {
+      border-color: var(--gold);
+      background: #fdf6e7;
+    }
+    .opt-btn.selected {
+      border-color: var(--burgundy);
+      background: #faecee;
+      transform: scale(0.992);
+    }
+    .opt-letter {
+      flex-shrink: 0;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-size: 0.82rem;
+      font-weight: 700;
+      background: #f1e6d2;
+      color: var(--burgundy);
+      margin-top: 1px;
+    }
+    .opt-btn.selected .opt-letter {
+      background: var(--burgundy);
+      color: #fff;
+    }
+
+    .quiz-foot {
+      margin-top: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 20px;
+      border-radius: 13px;
+      border: none;
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    .btn:active { transform: translateY(1px); }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--burgundy), #470d1a);
+      color: #fffaf0;
+      box-shadow: 0 10px 22px rgba(110, 22, 41, 0.28);
+      width: 100%;
+    }
+    .btn-gold {
+      background: linear-gradient(135deg, #e5bb67, #c69135);
+      color: #21150d;
+      box-shadow: 0 8px 18px rgba(198, 145, 53, 0.28);
+    }
+    .btn-ghost {
+      background: #f0e6d4;
+      color: var(--ink);
+      border: 1px solid rgba(31, 27, 24, 0.15);
+    }
+    .btn-small {
+      padding: 9px 14px;
+      font-size: 0.85rem;
+      border-radius: 10px;
+    }
+
+    /* Result screen */
+    .winner-banner {
+      border-radius: 18px;
+      padding: 22px 20px;
+      color: #fffaf0;
+      text-align: center;
+      margin-bottom: 20px;
+      position: relative;
+      overflow: hidden;
+    }
+    .winner-banner.filema {
+      background: linear-gradient(145deg, #10466c, #1c6b9c);
+      border: 1.5px solid #9bd1f2;
+    }
+    .winner-banner.umateje {
+      background: linear-gradient(145deg, #163d2c, #286448);
+      border: 1.5px solid #e6c278;
+    }
+    .winner-banner.tie {
+      background: linear-gradient(145deg, #155683, #6e1629, #1e4d38);
+      border: 1.5px solid #f2d89b;
+    }
+    .winner-banner .kicker {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #f6dfaa;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+    .winner-banner h2 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(2rem, 6vw, 2.8rem);
+      margin: 0 0 8px;
+      line-height: 1.05;
+    }
+    .winner-banner p {
+      margin: 0;
+      font-size: 0.95rem;
+      line-height: 1.55;
+      color: rgba(255, 250, 240, 0.92);
+    }
+
+    .split-meter {
+      margin-bottom: 20px;
+    }
+    .split-labels {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.88rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+    .split-labels .g { color: var(--aegean); }
+    .split-labels .c { color: var(--czech); }
+    .split-bar {
+      display: flex;
+      height: 16px;
+      border-radius: 999px;
+      overflow: hidden;
+      background: #e7dcc8;
+    }
+    .split-bar .g-part {
+      background: linear-gradient(90deg, #145380, #2c82bc);
+      transition: width 0.5s ease;
+    }
+    .split-bar .c-part {
+      background: linear-gradient(90deg, #2d7553, #1a4733);
+      transition: width 0.5s ease;
+    }
+
+    .menu-box {
+      background: #fffdf8;
+      border: 1.5px solid rgba(213, 165, 74, 0.45);
+      border-radius: 16px;
+      padding: 18px;
+      margin-bottom: 18px;
+    }
+    .menu-box h3 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.55rem;
+      margin: 0 0 12px;
+      color: var(--burgundy);
+    }
+    .course {
+      padding: 10px 0;
+      border-bottom: 1px dashed rgba(31, 27, 24, 0.14);
+    }
+    .course:last-child { border-bottom: none; padding-bottom: 0; }
+    .course .c-lbl {
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ink-soft);
+    }
+    .course .c-name {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--ink);
+      margin: 2px 0;
+    }
+    .course .c-why {
+      font-size: 0.87rem;
+      color: var(--ink-soft);
+      line-height: 1.45;
+    }
+
+    .reward-voucher {
+      background: linear-gradient(135deg, #fdf3dc, #f6e1b2);
+      border: 2px dashed #b98229;
+      border-radius: 18px;
+      padding: 20px;
+      text-align: center;
+      margin-bottom: 20px;
+    }
+    .reward-voucher .stamp {
+      display: inline-block;
+      font-size: 0.76rem;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--burgundy);
+      border: 1.5px solid var(--burgundy);
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    .reward-voucher h3 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.75rem;
+      margin: 0 0 8px;
+      color: #3d121a;
+    }
+    .reward-voucher p {
+      margin: 0;
+      font-size: 0.96rem;
+      line-height: 1.55;
+      color: #3b2a19;
+    }
+
+    .btn-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .btn-grid .btn { flex: 1 1 210px; }
+
+    .toast {
+      margin-top: 10px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--czech);
+      min-height: 20px;
+      text-align: center;
+    }
+
+    .hidden { display: none !important; }
+
+    footer {
+      text-align: center;
+      color: rgba(251, 247, 239, 0.65);
+      font-size: 0.84rem;
+      margin-top: 22px;
+    }
+    footer a { color: #f6dfaa; text-decoration: none; }
+
+    @media (max-width: 600px) {
+      .duel-row { grid-template-columns: 1fr; }
+      .card { padding: 20px 16px; }
+      .opt-btn { padding: 13px 13px; font-size: 0.93rem; }
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <header class="topbar">
+      <div class="pill">🎄 Vánoční gastro-expedice pro Žabičku Evičku 🐸👑</div>
+      <h1>Velký gastro-kompas 50/50</h1>
+      <p>50 vtipných otázek o cestování, sluníčku, horách, přírodě, historii, literatuře a chuti — na konci se dozvíš, kam tě Zdeněk vezme na královskou večeři!</p>
+    </header>
+
+    <!-- INTRO SCREEN -->
+    <section class="card" id="screen-intro">
+      <div class="duel-row">
+        <div class="duel-box greece">
+          <h3>☀️ FILEMA Greek Cuisine</h3>
+          <p>Slunečné Řecko v Košířích — pečená feta s medem a sezamem, moussaka, jehněčí kleftiko, seafood kritharoto s ouzem a medové loukoumades.</p>
+        </div>
+        <div class="duel-box czech">
+          <h3>🌲 Restaurace U Matěje</h3>
+          <p>Poctivá česká a rakousko-uherská špička od Jana Punčocháře — kapří hranolky s koprovkou, telecí pavouček, konfitovaná kachna, karamelové vejce a tvarohové buchty.</p>
+        </div>
+      </div>
+
+      <div class="intro-note">
+        <strong>Pravidla hry pro Žabičku Evičku:</strong> Odpovídej srdcem (a trochu i břichem). Otázek je přesně <strong>50</strong> — zaberou asi 5 minut a průběh se ti ukládá automaticky, kdyby sis chtěla odskočit pro cukroví. Až dojdeš na konec, Zdeněk platí a ty si dáš pořádně do nosu! 🍷✨
+      </div>
+
+      <button class="btn btn-primary" id="btn-start" type="button">🚀 Spustit 50 otázek</button>
+      <button class="btn btn-ghost hidden" id="btn-resume" type="button" style="width:100%; margin-top:10px;"></button>
+    </section>
+
+    <!-- QUIZ SCREEN -->
+    <section class="card hidden" id="screen-quiz">
+      <div class="progress-head">
+        <span class="chapter-tag" id="chapter-tag">Kapitola 1 · Cestování & Sluníčko</span>
+        <span class="q-counter" id="q-counter">Otázka 1 / 50</span>
+      </div>
+      <div class="bar-track" aria-hidden="true">
+        <div class="bar-fill" id="bar-fill"></div>
+      </div>
+
+      <div class="milestone-banner" id="milestone-banner"></div>
+
+      <h2 class="q-text" id="q-text">Načítám otázku…</h2>
+      <div class="options" id="options"></div>
+
+      <div class="quiz-foot">
+        <button class="btn btn-ghost btn-small" id="btn-back" type="button">← Zpět</button>
+        <span style="font-size: 0.8rem; color: var(--ink-soft);" id="chapter-hint">Kliknutím vyber odpověď</span>
+      </div>
+    </section>
+
+    <!-- RESULT SCREEN -->
+    <section class="card hidden" id="screen-result">
+      <div class="winner-banner" id="winner-banner">
+        <div class="kicker" id="winner-kicker">Výsledek tvé 50otázkové expedice</div>
+        <h2 id="winner-title">…</h2>
+        <p id="winner-desc"></p>
+      </div>
+
+      <div class="split-meter">
+        <div class="split-labels">
+          <span class="g" id="pct-filema">☀️ FILEMA: 50 %</span>
+          <span class="c" id="pct-umateje">🌲 U Matěje: 50 %</span>
+        </div>
+        <div class="split-bar">
+          <div class="g-part" id="bar-filema" style="width:50%;"></div>
+          <div class="c-part" id="bar-umateje" style="width:50%;"></div>
+        </div>
+      </div>
+
+      <div class="menu-box">
+        <h3 id="menu-heading">🍽️ Tvoje doporučené 3chodové menu na míru</h3>
+        <div id="menu-courses"></div>
+        <p id="restaurant-link-wrap" style="margin: 14px 0 0; font-size: 0.88rem; color: var(--ink-soft);"></p>
+      </div>
+
+      <div class="reward-voucher">
+        <div class="stamp">🎄 Oficiální vánoční potvrzení 🐸👑</div>
+        <h3>Zvládla jsi všech 50 otázek — jsi hrdinka!</h3>
+        <p>
+          Když už jsi to dotáhla až sem, <strong>Žabičko Evičko</strong>, tak <strong>to Zdeněk celé platí</strong>!
+          Žádné koukání do pravého sloupce jídelního lístku — objednej si předkrm, hlavní chod, dezert i sklenku vína a <strong>dej si pořádně do nosu za odměnu!</strong> 🥂✨
+        </p>
+      </div>
+
+      <div class="btn-grid">
+        <a class="btn btn-primary" id="btn-send-email" href="#">✉️ Poslat výsledek Zdeňkovi</a>
+        <button class="btn btn-gold" id="btn-copy-res" type="button">📋 Zkopírovat do WhatsAppu</button>
+        <button class="btn btn-ghost" id="btn-share-res" type="button" style="display:none;">📤 Sdílet z mobilu</button>
+        <button class="btn btn-ghost" id="btn-restart" type="button">🔄 Dát si test ještě jednou</button>
+      </div>
+      <div class="toast" id="res-toast" role="status" aria-live="polite"></div>
+    </section>
+
+    <footer>
+      Vánoční poukaz 50/50 pro Žabičku Evičku od Zdeňka 🎄🐸👑 ·
+      <a href="../hana/">Zpět na Operaci HANA →</a>
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      const RECIPIENT = ['zhejnak', 'gmail.com'].join('@');
+      const STORAGE_KEY = 'gastro-kompas-evicka-v1';
+
+      // Each option scores: f (Filema), m (U Mateje), and flavor tags:
+      // sea (seafood), meat (hearty meat), fresh (cheese/salads/herbs), honey (light/sweet honey), comfort (rich/rum/cream)
+      const QUESTIONS = [
+        // === KAPITOLA 1: CESTÁVÁNÍ & SLUNÍČKO (1-10) ===
+        {
+          ch: '☀️ Kapitola 1 · Cestování & Sluníčko',
+          q: 'Kdyby tě teď zázračně přenesl teleport na prodloužený víkend, kde se probudíš?',
+          opts: [
+            { t: 'Na bílé terase nad azurovým mořem, kde už ráno hřeje slunce do tváře.', f: 2, m: 0, tag: 'fresh' },
+            { t: 'V útulném horském penzionu s výhledem na zasněžené kopce a vůní pečených buchet.', f: 0, m: 2, tag: 'comfort' },
+            { t: 'V přístavním městečku, kde rybáři zrovna vykládají čerstvý úlovek.', f: 2, m: 0, tag: 'sea' },
+            { t: 'V historickém městě se starou dlažbou a poctivou hospodou na rohu.', f: 0, m: 2, tag: 'meat' }
+          ]
+        },
+        {
+          ch: '☀️ Kapitola 1 · Cestování & Sluníčko',
+          q: 'Jak vypadá tvoje vysněná dovolenková teplota u večeře?',
+          opts: [
+            { t: 'Večerních 24 °C, lehké šaty, bosé nohy v sandálech a teplý vánek.', f: 2, m: 0, tag: 'fresh' },
+            { t: 'Venku štiplavý mráz nebo svěží podzim, ale uvnitř praskající teplo a svíčky.', f: 0, m: 2, tag: 'meat' }
+          ]
+        },
+        {
+          ch: '☀️ Kapitola 1 · Cestování & Sluníčko',
+          q: 'V kufru na cesty ti nikdy nesmí chybět:',
+          opts: [
+            { t: 'Sluneční brýle, lehký šátek a dost místa na lahev olivového oleje na zpáteční cestu.', f: 2, m: 0, tag: 'fresh' },
+            { t: 'Pohorky, teplý svetr a termoska na pořádné občerstvení po cestě.', f: 0, m: 2, tag: 'meat' }
+          ]
+        },
+        {
+          ch: '☀️ Kapitola 1 · Cestování & Sluníčko',
+          q: 'Když sedíš v letadle u okénka a díváš se dolů, co ti zrychlí tep víc?',
+          opts: [
+            { t: 'Rozsypané ostrovy v tmavě modrém moři jako korálky.', f: 2, m: 0, tag: 'sea' },
+            { t: 'Zelené zvlněné kopce, rybníky a věžičky středoevropských vesnic.', f: 0, m: 2, tag: 'comfort' }
+          ]
+        },
+        {
+          ch: '☀️ Kapitola 1 · Cestování & Sluníčko',
+          q: 'Který suvenýr z cest udělá Žabičce Evičce největší radost?',
+          opts: [
+            { t: 'Sklenice tymiánového medu a pytlíček sušeného oregana z ostrovního trhu.', f: 2, m: 0, tag: 'honey' },
+            { t: 'Poctivá domácí povidla, vyzrálý sýr nebo něco dobrého ze statku.', f: 0, m: 2, tag: 'comfort' }
+          ]
+        },
+        {
+          ch: '☀️ Kapitola 1 · Cestování & Sluníčko',
+          q: 'Jaký zvuk na dovolené tě dokonale přepne do režimu „všechno je v pohodě“?',
+          opts: [
+            { t: 'Šumění mořských vln a koncert cikád v horkém odpoledni.', f: 2, m: 0, tag: 'sea' },
+            { t: 'Křupání sněhu nebo šustění lesa, po kterém cinknou skleničky u stolu.', f: 0, m: 2, tag: 'meat' }
+          ]
+        },
+        {
+          ch: '☀️ Kapitola 1 · Cestování & Sluníčko',
+          q: 'Když na cestách vidíš místní babičku, jak něco chystá v kuchyni, na co se těšíš víc?',
+          opts: [
+            { t: 'Že z trouby vytáhne pekáč voňavého lilku, rajčat, bylinek a slaného sýra.', f: 2, m: 0, tag: 'fresh' },
+            { t: 'Že z trouby vytáhne plech nadýchaných tvarohových buchet ještě teplých z pekáče.', f: 0, m: 2, tag: 'comfort' }
+          ]
+        },
+        {
+          ch: '☀️ Kapitola 1 · Cestování & Sluníčko',
+          q: 'Tvoje ideální fotka ze západu slunce vznikne:',
+          opts: [
+            { t: 'Na bílém útesu s oranžovým sluncem padajícím přímo do moře.', f: 2, m: 0, tag: 'honey' },
+            { t: 'Na horském hřebeni, kdy pod tebou svítí světýlka údolí v modrém soumraku.', f: 0, m: 2, tag: 'meat' }
+          ]
+        },
+        {
+          ch: '☀️ Kapitola 1 · Cestování & Sluníčko',
+          q: 'V cizím městě se Zdeňkem zabloudíte v bočních uličkách. Který podnik vás vtáhne dovnitř?',
+          opts: [
+            { t: 'Taverna se židličkami v barvě oblohy, kde na grilu syčí ryba a citrony.', f: 2, m: 0, tag: 'sea' },
+            { t: 'Stylová staropražská hospoda, kde to voní po pečeném mase, majoránce a poctivé omáčce.', f: 0, m: 2, tag: 'meat' }
+          ]
+        },
+        {
+          ch: '☀️ Kapitola 1 · Cestování & Sluníčko',
+          q: 'Jaký je tvůj největší cestovatelský zlozvyk?',
+          opts: [
+            { t: '„Ještě pět minut na sluníčku a jedno malé meze na sdílení!“', f: 2, m: 0, tag: 'fresh' },
+            { t: '„Tenhle kopec ještě vylezeme — za odměnu si pak dáme pořádné jídlo!“', f: 0, m: 2, tag: 'comfort' }
+          ]
+        },
+
+        // === KAPITOLA 2: HORY, LYŽOVÁNÍ & VÝHLEDY (11-20) ===
+        {
+          ch: '⛷️ Kapitola 2 · Hory, Lyžování & Výhledy',
+          q: 'Ráno na horách, čerstvě urolbovaný manšestr a azuro. Jaký je tvůj styl lyžování?',
+          opts: [
+            { t: 'Elegantní obloučky na slunečné sjezdovce a brzká zastávka na lehátko s výhledem.', f: 2, m: 0, tag: 'fresh' },
+            { t: 'Poctivé sjezdy od prvního lana až do hladu, který vyřeší jen královská večeře.', f: 0, m: 2, tag: 'meat' }
+          ]
+        },
+        {
+          ch: '⛷️ Kapitola 2 · Hory, Lyžování & Výhledy',
+          q: 'Sedíš na lanovce, pod tebou je ticho a bílo. Na co v tu chvíli tajně myslíš?',
+          opts: [
+            { t: '„Krásné to je, ale už se těším, až mě v létě zas ohřeje středomořské sluníčko!“', f: 2, m: 0, tag: 'honey' },
+            { t: '„Tohle je ráj! A večer k tomu něco teplého, voňavého a poctivého na talíř.“', f: 0, m: 2, tag: 'comfort' }
+          ]
+        },
+        {
+          ch: '⛷️ Kapitola 2 · Hory, Lyžování & Výhledy',
+          q: 'Který výhled by sis klidně pověsila doma nad stůl?',
+          opts: [
+            { t: 'Nekonečnou modrou hladinu moře s malou plachetnicí a bílými domky na skále.', f: 2, m: 0, tag: 'sea' },
+            { t: 'Zlatý podzimní nebo zimní výhled z horské rozhledny na deset vlnících se hřebenů.', f: 0, m: 2, tag: 'meat' }
+          ]
+        },
+        {
+          ch: '⛷️ Kapitola 2 · Hory, Lyžování & Výhledy',
+          q: 'Po posledním sjezdu z kopce sundáváš přeskáče — ten nejhezčí pocit na světě! Co chceš teď?',
+          opts: [
+            { t: 'Sklenku svěžího bílého vína a k tomu něco lehkého s bylinkami, co tě neunaví.', f: 2, m: 0, tag: 'fresh' },
+            { t: 'Poctivou horkou polévku a pak talíř, ze kterého sálá vůně kuchyně jako od mistra.', f: 0, m: 2, tag: 'meat' }
+          ]
+        },
+        {
+          ch: '⛷️ Kapitola 2 · Hory, Lyžování & Výhledy',
+          q: 'Na horské boudě mají dvě denní speciality. Po které sáhneš?',
+          opts: [
+            { t: 'Pečený sýr s medem, ořechy a čerstvým salátem — lehká energie na další jízdu.', f: 2, m: 0, tag: 'fresh' },
+            { t: 'Kachní stehno nebo jemné maso na omáčce s knedlíkem — dneska už nikam nespěchám!', f: 0, m: 2, tag: 'meat' }
+          ]
+        },
+        {
+          ch: '⛷️ Kapitola 2 · Hory, Lyžování & Výhledy',
+          q: 'Když tě Zdeněk vytáhne na „krátký výšlap na vyhlídku“ (který má ve skutečnosti 14 km), co tě udrží v dobré náladě?',
+          opts: [
+            { t: 'Slib, že večer budeme jíst jako na řecké dovolené — spousta malých misek a víno.', f: 2, m: 0, tag: 'fresh' },
+            { t: 'Slib, že večer dostaneš tu nejlepší českou klasiku a za odměnu sladkou tečku s vanilkovou zmrzlinou.', f: 0, m: 2, tag: 'comfort' }
+          ]
+        },
+        {
+          ch: '⛷️ Kapitola 2 · Hory, Lyžování & Výhledy',
+          q: 'Jaký je tvůj ideální „après-ski“ rituál?',
+          opts: [
+            { t: 'Tvář nastavená k nízkému zimnímu slunci a lehký středomořský vibe.', f: 2, m: 0, tag: 'honey' },
+            { t: 'Teplé dřevo, tlumené světlo, sklenka něčeho dobrého a smích u stolu.', f: 0, m: 2, tag: 'comfort' }
+          ]
+        },
+        {
+          ch: '⛷️ Kapitola 2 · Hory, Lyžování & Výhledy',
+          q: 'Kdybys musela vybrat jednu horskou trasu:',
+          opts: [
+            { t: 'Stezku soutěskou na Krétě mezi skalami, která končí přímo na pláži.', f: 2, m: 0, tag: 'sea' },
+            { t: 'Hřebenovku přes Krkonoše nebo Šumavu s výhledy a zastávkou v legendární boudě.', f: 0, m: 2, tag: 'meat' }
+          ]
+        },
+        {
+          ch: '⛷️ Kapitola 2 · Hory, Lyžování & Výhledy',
+          q: 'Co tě na výhledu z vrcholu baví nejvíc?',
+          opts: [
+            { t: 'Ten pocit svobody, světla a dálky, kde nebe splývá s vodou.', f: 2, m: 0, tag: 'sea' },
+            { t: 'Hledání známých kopců, údolí a věží — „hele, támhle jsme loni šli!“', f: 0, m: 2, tag: 'fresh' }
+          ]
+        },
+        {
+          ch: '⛷️ Kapitola 2 · Hory, Lyžování & Výhledy',
+          q: 'V zimě je venku tma už ve čtyři. Jak na to tvoje chuťové buňky reagují?',
+          opts: [
+            { t: 'Volají po záchraně! Potřebuji na talíři slunce, citron, olivy a chuť léta!', f: 2, m: 0, tag: 'fresh' },
+            { t: 'Perfektní záminka na poctivou, hřejivou zimní kuchyni bez výčitek!', f: 0, m: 2, tag: 'meat' }
+          ]
+        },
+
+        // === KAPITOLA 3: PROCHÁZKY V PŘÍRODĚ (21-30) ===
+        {
+          ch: '🌲 Kapitola 3 · Procházky v přírodě',
+          q: 'Nedělní odpoledne, nikam se nespěchá. Kterou procházku vybereš?',
+          opts: [
+            { t: 'Slunečnou pěšinu nad vodou lemovanou bylinkami, rozmarýnem a piniemi.', f: 2, m: 0, tag: 'fresh' },
+            { t: 'Tichou lesní cestu mezi smrky a buky kolem potoka a starého rybníka.', f: 0, m: 2, tag: 'sea' }
+          ]
+        },
+        {
+          ch: '🌲 Kapitola 3 · Procházky v přírodě',
+          q: 'Která vůně přírody ti okamžitě zlepší náladu?',
+          opts: [
+            { t: 'Sluncem rozpálené oregano, fíkovník, citroník a mořská sůl ve vzduchu.', f: 2, m: 0, tag: 'fresh' },
+            { t: 'Čerstvý les po dešti, houby, jehličí a dřevo v krbu v nedaleké chalupě.', f: 0, m: 2, tag: 'meat' }
+          ]
+        },
+        {
+          ch: '🌲 Kapitola 3 · Procházky v přírodě',
+          q: 'Když na procházce uvidíš lavičku na krásném místě, co vytáhneš z batohu?',
+          opts: [
+            { t: 'Olivy, křupavý chléb, sýr a mandarinky nebo hrozny.', f: 2, m: 0, tag: 'fresh' },
+            { t: 'Poctivý domácí koláč nebo buchtu a teplý čaj s kapkou rumu.', f: 0, m: 2, tag: 'comfort' }
+          ]
+        },
+        {
+          ch: '🌲 Kapitola 3 · Procházky v přírodě',
+          q: 'Sběr pokladů v přírodě: co tě láká víc?',
+          opts: [
+            { t: 'Hledání hladkých kamínků a mušlí na pobřeží při západu slunce.', f: 2, m: 0, tag: 'sea' },
+            { t: 'Plný košík praváků a lišek — a představa krémové houbové omáčky.', f: 0, m: 2, tag: 'meat' }
+          ]
+        },
+        {
+          ch: '🌲 Kapitola 3 · Procházky v přírodě',
+          q: 'Po 10 kilometrech chůze máš příjemně unavené nohy a pořádnou chuť. Co si představíš?',
+          opts: [
+            { t: 'Stůl plný barevných předkrmů (tzatziki, fava, pečená feta) a pak čerstvou rybu nebo kleftiko.', f: 2, m: 0, tag: 'sea' },
+            { t: 'Křupavé kapří hranolky s koprovou majonézou a pak jemný telecí pavouček.', f: 0, m: 2, tag: 'sea' }
+          ]
+        },
+        {
+          ch: '🌲 Kapitola 3 · Procházky v přírodě',
+          q: 'Které roční období je podle tebe na procházky úplně nejhezčí?',
+          opts: [
+            { t: 'Pozdní jaro a teplé léto, kdy všechno kvete a slunce zapadá až v devět.', f: 2, m: 0, tag: 'honey' },
+            { t: 'Zlatý podzim s barevným listím nebo jiskřivá zima se sněhem.', f: 0, m: 2, tag: 'comfort' }
+          ]
+        },
+        {
+          ch: '🌲 Kapitola 3 · Procházky v přírodě',
+          q: 'Kdyby tvoje oblíbená žabička 🐸 mohla vybrat, u jaké vody si dneska sedne:',
+          opts: [
+            { t: 'U průzračné zátoky, kde plavou malé mořské rybky a slunce kreslí na dno sítě.', f: 2, m: 0, tag: 'sea' },
+            { t: 'U malebného jihočeského rybníka obklopeného rákosím a starými duby.', f: 0, m: 2, tag: 'sea' }
+          ]
+        },
+        {
+          ch: '🌲 Kapitola 3 · Procházky v přírodě',
+          q: 'Jaký druh stromu ti přijde nejromantičtější?',
+          opts: [
+            { t: 'Staletý pokroucený olivovník na slunečném svahu.', f: 2, m: 0, tag: 'fresh' },
+            { t: 'Mohutná česká lípa nebo zlatavý buk uprostřed lesa.', f: 0, m: 2, tag: 'meat' }
+          ]
+        },
+        {
+          ch: '🌲 Kapitola 3 · Procházky v přírodě',
+          q: 'Když prší a procházka se ruší, jaký náhradní plán tě rozesměje?',
+          opts: [
+            { t: '„Nevadí! Jdeme si dát Řecko na talíř a předstírat, že venku je 28 stupňů!“', f: 2, m: 0, tag: 'honey' },
+            { t: '„Super! Přesně počasí na poctivou českou večeři v teple se svíčkou!“', f: 0, m: 2, tag: 'comfort' }
+          ]
+        },
+        {
+          ch: '🌲 Kapitola 3 · Procházky v přírodě',
+          q: 'V parku tě zaujme vůně z blízké restaurace. Která zastaví tvůj krok okamžitě?',
+          opts: [
+            { t: 'Grilované bylinky, česnek, citron a pečená paprika.', f: 2, m: 0, tag: 'fresh' },
+            { t: 'Pečená kachna, kmín, čerstvý kopr a sladká vanilka.', f: 0, m: 2, tag: 'meat' }
+          ]
+        },
+
+        // === KAPITOLA 4: HISTORIE & LITERATURA (31-40) ===
+        {
+          ch: '📚 Kapitola 4 · Historie & Literatura',
+          q: 'Která historická epocha by stála za jednodenní výlet strojem času (samozřejmě včetně večeře)?',
+          opts: [
+            { t: 'Antické Řecko — filozofové pod olivovníky, amfory s vínem a hostiny pod hvězdami.', f: 2, m: 0, tag: 'fresh' },
+            { t: 'První republika nebo staré Rakousko-Uhersko — noblesní restaurace, bílý ubrus a špičková kuchyně.', f: 0, m: 2, tag: 'meat' }
+          ]
+        },
+        {
+          ch: '📚 Kapitola 4 · Historie & Literatura',
+          q: 'V knihkupectví sáhneš po knize na dlouhý zimní večer. Která anotace vyhraje?',
+          opts: [
+            { t: 'Příběh plný slunce, mořských cest, řeckých mýtů a tajemství starého ostrova.', f: 2, m: 0, tag: 'sea' },
+            { t: 'Silná rodinná sága z českých dějin (třeba styl Aleny Mornštajnové), u které zapomeneš na čas.', f: 0, m: 2, tag: 'comfort' }
+          ]
+        },
+        {
+          ch: '📚 Kapitola 4 · Historie & Literatura',
+          q: 'Kdyby tě na večeři pozvala literární postava, s kým bys šla raději?',
+          opts: [
+            { t: 'S chytrým Odysseem — za 10 let na moři určitě ví, kde mají nejlepší plody moře a víno.', f: 2, m: 0, tag: 'sea' },
+            { t: 'S Magdalenou Dobromilou Rettigovou v moderním hávu — ta by ocenila každý detail poctivé české kuchyně.', f: 0, m: 2, tag: 'comfort' }
+          ]
+        },
+        {
+          ch: '📚 Kapitola 4 · Historie & Literatura',
+          q: 'Která historická památka ti při návštěvě vyrazí dech víc?',
+          opts: [
+            { t: 'Bílé mramorové sloupy Akropole nebo starověký amfiteátr nad mořem.', f: 2, m: 0, tag: 'honey' },
+            { t: 'Gotický hrad v české krajině, starý kamenný most a tichá zámecká zahrada.', f: 0, m: 2, tag: 'meat' }
+          ]
+        },
+        {
+          ch: '📚 Kapitola 4 · Historie & Literatura',
+          q: 'V románu hrdinka utíká na chvíli od shonu všedních dní. Kam ji autorka pošle?',
+          opts: [
+            { t: 'Do malé řecké zátoky, kde se čas měří podle západu slunce a chuti fíkového medu.', f: 2, m: 0, tag: 'honey' },
+            { t: 'Do klidného pražského domu na kraji parku, kde v kuchyni voní vanilka a skořice.', f: 0, m: 2, tag: 'comfort' }
+          ]
+        },
+        {
+          ch: '📚 Kapitola 4 · Historie & Literatura',
+          q: 'Které antické nebo literární slovo se ti líbí nejvíc?',
+          opts: [
+            { t: '„Filema“ — v řečtině znamená pohoštění a dar přátelství z čistého srdce.', f: 2, m: 0, tag: 'fresh' },
+            { t: '„Pohostinnost“ — staré poctivé řemeslo, kde se z obyčejných surovin dělá malý svátek.', f: 0, m: 2, tag: 'meat' }
+          ]
+        },
+        {
+          ch: '📚 Kapitola 4 · Historie & Literatura',
+          q: 'Řecký filosof Epikúros tvrdil, že smyslem života je rozumná radost a dobré jídlo s blízkými. Co ty na to?',
+          opts: [
+            { t: 'Souhlasím na 100 % — pojďme to oslavit jako praví Řekové s ouzem a mezedes!', f: 2, m: 0, tag: 'fresh' },
+            { t: 'Epikúros byl chytrý, ale kdyby ochutnal moderní českou kuchyni od Punčocháře, přestěhoval by se do Prahy!', f: 0, m: 2, tag: 'meat' }
+          ]
+        },
+        {
+          ch: '📚 Kapitola 4 · Historie & Literatura',
+          q: 'Když čteš dobrou knihu a autor barvitě popisuje hostinu, nad čím se ti sbíhají sliny?',
+          opts: [
+            { t: 'Nad pomalu pečeným jehněčím v papíru s bylinkami, olivami a teplou pitou.', f: 2, m: 0, tag: 'meat' },
+            { t: 'Nad vepřovými líčky na černém pivu s jalovcem a zlatavou pečenou kachničkou.', f: 0, m: 2, tag: 'meat' }
+          ]
+        },
+        {
+          ch: '📚 Kapitola 4 · Historie & Literatura',
+          q: 'Kdyby o našem společném večeru jednou napsali kapitolu v románu, jak by se jmenovala?',
+          opts: [
+            { t: '„Kousek Středomoří uprostřed zimy“', f: 2, m: 0, tag: 'honey' },
+            { t: '„Večer, kdy česká klasika povýšila na umění“', f: 0, m: 2, tag: 'comfort' }
+          ]
+        },
+        {
+          ch: '📚 Kapitola 4 · Historie & Literatura',
+          q: 'V muzeu nebo na výstavě se nejdéle zdržíš u:',
+          opts: [
+            { t: 'Antické keramiky, map Středomoří a příběhů dávných mořeplavců.', f: 2, m: 0, tag: 'sea' },
+            { t: 'Starých fotografií Prahy, první republiky a příběhů českých rodů.', f: 0, m: 2, tag: 'fresh' }
+          ]
+        },
+
+        // === KAPITOLA 5: CHUŤOVÉ HŘÍCHY & VEČERNÍ NÁLADA (41-50) ===
+        {
+          ch: '🍽️ Kapitola 5 · Chuťové hříchy & Večerní nálada',
+          q: 'Předkrm! Co přistane na stole jako první, abychom si hned zvedli náladu?',
+          opts: [
+            { t: 'Pečená feta v listovém těstě s medem a sezamem + miska tzatziki k namáčení.', f: 2, m: 0, tag: 'fresh' },
+            { t: 'Legendární kapří hranolky s koprovou majonézou nebo marinovaný losos v řepě.', f: 0, m: 2, tag: 'sea' },
+            { t: 'Taramas a lilkový salát Agioritiki — ať ochutnáme od každého kousek!', f: 2, m: 0, tag: 'sea' },
+            { t: 'Tatarák z olomouckých tvarůžků s konfitovaným žloutkem a křupavou topinkou.', f: 0, m: 2, tag: 'fresh' }
+          ]
+        },
+        {
+          ch: '🍽️ Kapitola 5 · Chuťové hříchy & Večerní nálada',
+          q: 'Jaký styl stolování tě dnes baví víc?',
+          opts: [
+            { t: 'Střed stolu plný malých misek, salátů a talířků — ze všeho uzobáváme spolu.', f: 2, m: 0, tag: 'fresh' },
+            { t: 'Každý má před sebou svoje mistrovské umělecké dílo na talíři (a jeden kousek si navzájem ochutnáme).', f: 0, m: 2, tag: 'meat' }
+          ]
+        },
+        {
+          ch: '🍽️ Kapitola 5 · Chuťové hříchy & Večerní nálada',
+          q: 'Souboj královských hlavních chodů — kolo 1 (maso):',
+          opts: [
+            { t: 'Jehněčí Kleftiko pečené v papíru nebo tradiční řecká Moussaka s bešamelem.', f: 2, m: 0, tag: 'meat' },
+            { t: 'Telecí pavouček s houbovo-koprovou omáčkou a karlovarským knedlíkem.', f: 0, m: 2, tag: 'meat' }
+          ]
+        },
+        {
+          ch: '🍽️ Kapitola 5 · Chuťové hříchy & Večerní nálada',
+          q: 'Souboj ryb a plodů moře — kolo 2:',
+          opts: [
+            { t: 'Seafood Kritharoto (orzo s plody moře, fenyklem a kapkou ouza) nebo čerstvý mořský vlk.', f: 2, m: 0, tag: 'sea' },
+            { t: 'Candát na másle s kořenovou zeleninou, červenou řepou a pěnou z pečené dýně.', f: 0, m: 2, tag: 'sea' }
+          ]
+        },
+        {
+          ch: '🍽️ Kapitola 5 · Chuťové hříchy & Večerní nálada',
+          q: 'Jakou roli u tebe v jídle hrají bylinky a koření?',
+          opts: [
+            { t: 'Oregano, tymián, máta, fenykl a štědrá kapka citronu + olivového oleje.', f: 2, m: 0, tag: 'fresh' },
+            { t: 'Kopr, křen, jalovec, majoránka, máslo a poctivý silný vývar.', f: 0, m: 2, tag: 'meat' }
+          ]
+        },
+        {
+          ch: '🍽️ Kapitola 5 · Chuťové hříchy & Večerní nálada',
+          q: 'Salátová chvilka: který popis zní jako láska na první pohled?',
+          opts: [
+            { t: 'Santorini salát s halloumi, sezónním ovocem, ořechy a pomerančovým dresinkem (nebo krétský Dakos).', f: 2, m: 0, tag: 'fresh' },
+            { t: 'Salát s marinovanou dýní, grilovanou cuketou, hruškou, granátovým jablkem a lískovými ořechy.', f: 0, m: 2, tag: 'fresh' }
+          ]
+        },
+        {
+          ch: '🍽️ Kapitola 5 · Chuťové hříchy & Večerní nálada',
+          q: 'Pozor, těžká volba: těstoviny! Které si umíš představit právě teď?',
+          opts: [
+            { t: 'Filema pasta s cherry rajčátky, olivami, sušenými rajčaty, fetou a rukolou.', f: 2, m: 0, tag: 'fresh' },
+            { t: 'Tagliatelle se zadělávanou červenou řepou, pecorinem a piniovými oříšky.', f: 0, m: 2, tag: 'fresh' }
+          ]
+        },
+        {
+          ch: '🍽️ Kapitola 5 · Chuťové hříchy & Večerní nálada',
+          q: 'Velké finále — DEZERT! (Žádné „už nemůžu“, dneska platí Zdeněk!)',
+          opts: [
+            { t: 'Řecké koblížky Loukoumades s medem, vlašskými ořechy a skořicí — nebo křupavá Baklava se zmrzlinou!', f: 2, m: 0, tag: 'honey' },
+            { t: 'Tvarohové buchty s rumovou omáčkou, rozinkami a vanilkovou zmrzlinou — nebo slavné Karamelové vejce!', f: 0, m: 2, tag: 'comfort' }
+          ]
+        },
+        {
+          ch: '🍽️ Kapitola 5 · Chuťové hříchy & Večerní nálada',
+          q: 'Jakou atmosféru chceš, aby měl ten náš slavnostní večer?',
+          opts: [
+            { t: 'Uvolněnou, slunečnou, dovolenkovou — jako bychom na dvě hodiny odletěli k Egejskému moři.', f: 2, m: 0, tag: 'honey' },
+            { t: 'Hřejivou, elegantní a poctivou — nejlepší česká gastronomie, která pohladí duši.', f: 0, m: 2, tag: 'comfort' }
+          ]
+        },
+        {
+          ch: '🍽️ Kapitola 5 · Chuťové hříchy & Večerní nálada',
+          q: 'Poslední 50. otázka! Zavři oči a představ si, že Zdeněk zvedá skleničku a říká „Na tebe, Žabičko Evičko!“ — co voní na stole před vámi?',
+          opts: [
+            { t: 'Středomoří, olivy, bylinky a teplé řecké léto uprostřed Prahy.', f: 2, m: 0, tag: 'fresh' },
+            { t: 'Vymazlená česká kuchyně od Jana Punčocháře, na kterou budeme vzpomínat celý rok.', f: 0, m: 2, tag: 'comfort' }
+          ]
+        }
+      ];
+
+      const MILESTONES = {
+        10: '🎉 10 / 50 za tebou! Cestovatelský kompas se roztočil — pokračujeme na hory a za výhledy! ⛷️',
+        20: '🐸 20 / 50 hotovo! Tvoje žabičkovská intuice jede na plné obrátky. Teď vyrážíme do přírody! 🌲',
+        30: '📚 30 / 50 — už jsi za půlkou! Zdeněk si preventivně kontroluje zůstatek na účtu. Čeká nás historie a literatura!',
+        40: '🍽️ 40 / 50 — poslední desítka! Teď už jde přímo do tuhého: souboj konkrétních dobrot z obou menu!'
+      };
+
+      const MENUS = {
+        filema: {
+          name: 'FILEMA Greek Cuisine',
+          url: 'https://www.filema.cz/restaurace',
+          address: 'Musílkova 568/35, Praha 5 – Košíře',
+          desc: 'Tvoje odpovědi jasně volají po sluníčku, vůni bylinek, Středomoří a radosti ze sdílených talířků! Letíme na večeři do Řecka — stačí dojet do Košíř.',
+          starters: {
+            sea: { n: 'Taramas & Krémová rybí polévka s citronem', w: 'Vybrala jsi mořskou linii — jemný salát z uzených rybích jiker a poctivá středomořská rybí polévka tě přenesou rovnou do přístavu.' },
+            fresh: { n: 'Pečený sýr Feta v listovém těstě s medem a sezamem + Tzatziki', w: 'Dokonalý start pro milovnici čerstvých chutí, bylinek a kontrastu slaného sýra s řeckým medem.' },
+            meat: { n: 'Lilkový salát Agioritiki & Fava fazole s kapary a pitou', w: 'Tradiční řecké mezedes na sdílení, které krásně naladí chuťové buňky před pořádným hlavním chodem.' }
+          },
+          mains: {
+            sea: { n: 'Seafood Kritharoto s ouzem (nebo čerstvá ryba dne z grilu)', w: 'Orzo těstoviny s plody moře, rajčaty, fenyklem a kapkou ouza — čisté řecké léto na talíři.' },
+            meat: { n: 'Jehněčí Kleftiko pečené v papíru (nebo tradiční Moussaka)', w: 'Pomalu pečené, rozplývající se maso s vůní oregana a citronu — hvězda řecké kuchyně.' },
+            fresh: { n: 'Santorini salát s halloumi & Kuřecí nebo panenkové Souvlaki', w: 'Svěží, barevná a lehce grilovaná kombinace plná středomořského slunce.' }
+          },
+          desserts: {
+            honey: { n: 'Loukoumades s medem, vlašskými ořechy a skořicí', w: 'Teplé řecké koblížky přelité voňavým medem — sladká tečka, jakou si hrdinka po 50 otázkách zaslouží.' },
+            comfort: { n: 'Křupavá Baklava se zmrzlinou (nebo Pomerančový koláč)', w: 'Poctivá ořechová sladkost s chladivou zmrzlinou, ke které se skvěle hodí řecká káva nebo dezertní víno.' }
+          }
+        },
+        umateje: {
+          name: 'Restaurace U Matěje',
+          url: 'https://www.umateje1.cz/',
+          address: 'Na Hanspaulce, Praha 6 (šéfkuchař Jan Punčochář)',
+          desc: 'Tvoje srdce (a břicho) dnes bije pro poctivou českou a rakousko-uherskou gastronomii v absolutně špičkovém provedení — teplo, řemeslo a chutě, na které se nezapomíná!',
+          starters: {
+            sea: { n: 'Legendární kapří hranolky s koprovou majonézou a zelným salátem', w: 'Naprostý evergreen U Matěje, který z kapra dělá delikatesu — a k tvým odpovědím sedí dokonale!' },
+            fresh: { n: 'Marinovaný losos v červené řepě (nebo Tatarák z olomouckých tvarůžků)', w: 'Svěží, hravý a originální předkrm s konfitovaným žloutkem nebo jablkem Granny Smith a křenem.' },
+            meat: { n: 'Kachní galantina se švestkovou omáčkou (nebo poctivá polévka dne)', w: 'Elegantní český úvod večera, který tě krásně zahřeje a navnadí na hlavní chod.' }
+          },
+          mains: {
+            sea: { n: 'Candát na másle s kořenovou zeleninou a pěnou z pečené dýně', w: 'Jemná sladkovodní ryba v moderním kabátu — lehkost i hloubka chutí v jednom.' },
+            meat: { n: 'Telecí pavouček s houbovo-koprovou omáčkou a karlovarským knedlíkem', w: 'Ikonická stálice Jana Punčocháře (případně konfitované kachní stehno či vepřová líčka na černém pivu) — absolutní nebe na talíři!' },
+            fresh: { n: 'Tagliatelle se zadělávanou červenou řepou, pecorinem a piniemi (nebo Telecí řízek)', w: 'Lehčí, ale nezapomenutelná kombinace poctivých surovin a šéfkuchařského umu.' }
+          },
+          desserts: {
+            comfort: { n: 'Tvarohové buchty s rumovou omáčkou, rozinkami a vanilkovou zmrzlinou', w: 'Nejhezčí česká nostalgie povýšená na luxusní dezert — přesně za odměnu po 50 otázkách!' },
+            honey: { n: 'Slavné Karamelové vejce s originálním servisem', w: 'Hravý a nezapomenutelný dezert U Matěje, ze kterého budeš mít zážitek ještě dřív, než vezmeš lžičku.' }
+          }
+        }
+      };
+
+      // State
+      let answers = []; // array of option index (0..n-1)
+      let idx = 0;
+
+      const elIntro = document.getElementById('screen-intro');
+      const elQuiz = document.getElementById('screen-quiz');
+      const elResult = document.getElementById('screen-result');
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify({ answers, idx }));
+        } catch {}
+      }
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return null;
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed.answers) && typeof parsed.idx === 'number') {
+            return parsed;
+          }
+        } catch {}
+        return null;
+      }
+
+      function showScreen(which) {
+        elIntro.classList.toggle('hidden', which !== 'intro');
+        elQuiz.classList.toggle('hidden', which !== 'quiz');
+        elResult.classList.toggle('hidden', which !== 'result');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      function renderQuestion() {
+        const item = QUESTIONS[idx];
+        document.getElementById('chapter-tag').textContent = item.ch;
+        document.getElementById('q-counter').textContent = `Otázka ${idx + 1} / ${QUESTIONS.length}`;
+        document.getElementById('bar-fill').style.width = `${((idx) / QUESTIONS.length) * 100}%`;
+
+        const ms = document.getElementById('milestone-banner');
+        if (MILESTONES[idx]) {
+          ms.textContent = MILESTONES[idx];
+          ms.classList.add('show');
+        } else {
+          ms.classList.remove('show');
+        }
+
+        document.getElementById('q-text').textContent = item.q;
+
+        const optsWrap = document.getElementById('options');
+        optsWrap.innerHTML = '';
+        const letters = ['A', 'B', 'C', 'D'];
+        item.opts.forEach((opt, oi) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'opt-btn' + (answers[idx] === oi ? ' selected' : '');
+          const lSpan = document.createElement('span');
+          lSpan.className = 'opt-letter';
+          lSpan.textContent = letters[oi];
+          const tSpan = document.createElement('span');
+          tSpan.textContent = opt.t;
+          btn.appendChild(lSpan);
+          btn.appendChild(tSpan);
+
+          btn.addEventListener('click', () => {
+            answers[idx] = oi;
+            btn.classList.add('selected');
+            saveState();
+            setTimeout(() => {
+              if (idx + 1 < QUESTIONS.length) {
+                idx++;
+                saveState();
+                renderQuestion();
+              } else {
+                idx = QUESTIONS.length;
+                saveState();
+                renderResult();
+              }
+            }, 150);
+          });
+          optsWrap.appendChild(btn);
+        });
+
+        document.getElementById('btn-back').disabled = idx === 0;
+        document.getElementById('btn-back').style.opacity = idx === 0 ? '0.45' : '1';
+      }
+
+      function computeResult() {
+        let fScore = 0;
+        let mScore = 0;
+        const tags = { sea: 0, meat: 0, fresh: 0, honey: 0, comfort: 0 };
+
+        QUESTIONS.forEach((q, qi) => {
+          const oi = answers[qi] ?? 0;
+          const opt = q.opts[oi] || q.opts[0];
+          fScore += opt.f;
+          mScore += opt.m;
+          if (opt.tag && tags[opt.tag] !== undefined) {
+            tags[opt.tag]++;
+          }
+        });
+
+        const total = Math.max(1, fScore + mScore);
+        const fPct = Math.round((fScore / total) * 100);
+        const mPct = 100 - fPct;
+
+        let winnerKey = 'filema';
+        let isTie = false;
+        if (fScore > mScore) winnerKey = 'filema';
+        else if (mScore > fScore) winnerKey = 'umateje';
+        else {
+          isTie = true;
+          winnerKey = tags.honey + tags.sea >= tags.comfort + tags.meat ? 'filema' : 'umateje';
+        }
+
+        // Choose course flavor
+        const mainTaste =
+          tags.sea >= tags.meat && tags.sea >= tags.fresh
+            ? 'sea'
+            : tags.fresh >= tags.meat
+            ? 'fresh'
+            : 'meat';
+
+        const starterTaste =
+          tags.fresh >= tags.sea && tags.fresh >= tags.meat
+            ? 'fresh'
+            : tags.sea >= tags.meat
+            ? 'sea'
+            : 'meat';
+
+        const dessertTaste = tags.honey >= tags.comfort ? 'honey' : 'comfort';
+
+        return { fPct, mPct, winnerKey, isTie, starterTaste, mainTaste, dessertTaste };
+      }
+
+      function renderResult() {
+        const res = computeResult();
+        const rest = MENUS[res.winnerKey];
+
+        const banner = document.getElementById('winner-banner');
+        banner.className = 'winner-banner ' + (res.isTie ? 'tie' : res.winnerKey);
+
+        document.getElementById('winner-kicker').textContent = res.isTie
+          ? '🤯 Matematický zázrak 50 na 50!'
+          : '🏆 Vítězná restaurace pro Žabičku Evičku';
+
+        document.getElementById('winner-title').textContent = res.isTie
+          ? `Remíza! Ale mírně vede ${rest.name}`
+          : rest.name;
+
+        document.getElementById('winner-desc').textContent = res.isTie
+          ? `Skončilo to přesně 50 na 50! Máš tedy plné právo vybrat si mezi řeckou Filemou a U Matěje sama — níže máš tip na menu v ${rest.name}.`
+          : rest.desc;
+
+        document.getElementById('pct-filema').textContent = `☀️ FILEMA: ${res.fPct} %`;
+        document.getElementById('pct-umateje').textContent = `🌲 U Matěje: ${res.mPct} %`;
+        document.getElementById('bar-filema').style.width = `${res.fPct}%`;
+        document.getElementById('bar-umateje').style.width = `${res.mPct}%`;
+
+        const starter = rest.starters[res.starterTaste];
+        const main = rest.mains[res.mainTaste];
+        const dessert = rest.desserts[res.dessertTaste];
+
+        document.getElementById('menu-heading').textContent = `🍽️ Doporučené 3chodové menu (${rest.name})`;
+        const coursesEl = document.getElementById('menu-courses');
+        coursesEl.innerHTML = '';
+
+        [
+          { lbl: '1 · Předkrm', item: starter },
+          { lbl: '2 · Hlavní chod', item: main },
+          { lbl: '3 · Sladká tečka', item: dessert }
+        ].forEach(({ lbl, item }) => {
+          const div = document.createElement('div');
+          div.className = 'course';
+          div.innerHTML = `<div class="c-lbl"></div><div class="c-name"></div><div class="c-why"></div>`;
+          div.querySelector('.c-lbl').textContent = lbl;
+          div.querySelector('.c-name').textContent = item.n;
+          div.querySelector('.c-why').textContent = item.w;
+          coursesEl.appendChild(div);
+        });
+
+        const linkWrap = document.getElementById('restaurant-link-wrap');
+        linkWrap.innerHTML = '';
+        linkWrap.appendChild(document.createTextNode(`📍 ${rest.address} · `));
+        const a = document.createElement('a');
+        a.href = rest.url;
+        a.target = '_blank';
+        a.rel = 'noopener';
+        a.style.color = '#6e1629';
+        a.style.fontWeight = '700';
+        a.textContent = 'Zobrazit kompletní menu na webu →';
+        linkWrap.appendChild(a);
+
+        // Prepare email / share summary
+        const subject = `🍽️ Výsledek Gastro-kompasu Žabičky Evičky: ${rest.name}!`;
+        const body =
+          `Ahoj Zdeňku,\n\n` +
+          `zvládla jsem všech 50 otázek až do konce — takže rezervuj stůl a připrav peněženku! 🐸👑\n\n` +
+          `🏆 Vítěz: ${rest.name} (FILEMA ${res.fPct} % vs. U Matěje ${res.mPct} %)\n\n` +
+          `🍽️ Moje doporučené menu:\n` +
+          `• Předkrm: ${starter.n}\n` +
+          `• Hlavní chod: ${main.n}\n` +
+          `• Dezert: ${dessert.n}\n\n` +
+          `Web restaurace: ${rest.url}\n\n` +
+          `Těším se, až si dám pořádně do nosu! 🥂\nTvoje Žabička Evička`;
+
+        document.getElementById('btn-send-email').setAttribute(
+          'href',
+          `mailto:${RECIPIENT}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`
+        );
+
+        const resToast = document.getElementById('res-toast');
+        document.getElementById('btn-copy-res').onclick = async () => {
+          try {
+            await navigator.clipboard.writeText(`${subject}\n\n${body}`);
+            resToast.textContent = '✅ Výsledek zkopírován — pošli ho Zdeňkovi, ať rovnou rezervuje stůl!';
+          } catch {
+            resToast.textContent = 'ℹ️ Zkopírování nevyšlo, zkus prosím tlačítko e-mailu.';
+          }
+        };
+
+        if (navigator.share) {
+          const sb = document.getElementById('btn-share-res');
+          sb.style.display = 'inline-flex';
+          sb.onclick = async () => {
+            try { await navigator.share({ title: subject, text: body }); } catch {}
+          };
+        }
+
+        showScreen('result');
+      }
+
+      // Wire intro & controls
+      document.getElementById('btn-start').addEventListener('click', () => {
+        answers = [];
+        idx = 0;
+        saveState();
+        showScreen('quiz');
+        renderQuestion();
+      });
+
+      document.getElementById('btn-back').addEventListener('click', () => {
+        if (idx > 0) {
+          idx--;
+          saveState();
+          renderQuestion();
+        }
+      });
+
+      document.getElementById('btn-restart').addEventListener('click', () => {
+        answers = [];
+        idx = 0;
+        saveState();
+        showScreen('quiz');
+        renderQuestion();
+      });
+
+      // Check saved progress
+      const saved = loadState();
+      if (saved && saved.answers.length > 0) {
+        const resumeBtn = document.getElementById('btn-resume');
+        resumeBtn.classList.remove('hidden');
+        if (saved.idx >= QUESTIONS.length && saved.answers.length === QUESTIONS.length) {
+          resumeBtn.textContent = '🏆 Zobrazit můj uložený výsledek';
+          resumeBtn.addEventListener('click', () => {
+            answers = saved.answers;
+            idx = saved.idx;
+            renderResult();
+          });
+        } else {
+          resumeBtn.textContent = `▶️ Pokračovat od otázky ${Math.min(saved.idx + 1, QUESTIONS.length)} / ${QUESTIONS.length}`;
+          resumeBtn.addEventListener('click', () => {
+            answers = saved.answers;
+            idx = Math.min(saved.idx, QUESTIONS.length - 1);
+            showScreen('quiz');
+            renderQuestion();
+          });
+        }
+      }
+    })();
+  </script>
+</body>
+</html>

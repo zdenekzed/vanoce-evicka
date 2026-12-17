@@ -1,0 +1,821 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Operace HANA — Vánoční hlídací pes pro Žabičku Evičku</title>
+  <meta name="description" content="Odpočet do dalšího předprodeje vstupenek na představení HANA v Divadle na Vinohradech — vánoční dárek pro Žabičku Evičku." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-deep: #18070d;
+      --bg-velvet: #2e0d18;
+      --bg-card: rgba(251, 246, 236, 0.97);
+      --ink: #241418;
+      --ink-soft: #634950;
+      --burgundy: #6e1629;
+      --burgundy-dark: #490d1b;
+      --gold: #d6a952;
+      --gold-light: #f2d89b;
+      --pine: #1d4d3a;
+      --emerald: #2c7a5b;
+      --border: rgba(214, 169, 82, 0.35);
+      --radius: 20px;
+      --shadow: 0 22px 50px rgba(8, 2, 5, 0.45);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 18% 12%, rgba(214, 169, 82, 0.16), transparent 42%),
+        radial-gradient(circle at 85% 20%, rgba(110, 22, 41, 0.55), transparent 48%),
+        linear-gradient(165deg, var(--bg-velvet) 0%, var(--bg-deep) 60%, #100409 100%);
+      padding: 24px 16px 56px;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* Subtle snowfall */
+    .snow {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+    .flake {
+      position: absolute;
+      top: -12px;
+      color: rgba(242, 216, 155, 0.55);
+      font-size: 12px;
+      animation: fall linear infinite;
+      user-select: none;
+    }
+    @keyframes fall {
+      0% { transform: translateY(-10vh) translateX(0) rotate(0deg); opacity: 0; }
+      15% { opacity: 0.7; }
+      85% { opacity: 0.5; }
+      100% { transform: translateY(108vh) translateX(22px) rotate(180deg); opacity: 0; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .flake { animation: none; display: none; }
+    }
+
+    .wrap {
+      position: relative;
+      z-index: 1;
+      max-width: 760px;
+      margin: 0 auto;
+    }
+
+    .hero {
+      text-align: center;
+      color: #fbf6ec;
+      padding: 12px 8px 26px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 16px;
+      border-radius: 999px;
+      background: rgba(214, 169, 82, 0.14);
+      border: 1px solid rgba(242, 216, 155, 0.4);
+      color: var(--gold-light);
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(2.4rem, 7vw, 3.8rem);
+      line-height: 1.04;
+      margin: 0 0 12px;
+      letter-spacing: 0.01em;
+      color: #fffaf0;
+    }
+
+    h1 .gold {
+      color: var(--gold-light);
+      font-style: italic;
+    }
+
+    .subtitle {
+      max-width: 580px;
+      margin: 0 auto;
+      font-size: 1rem;
+      line-height: 1.6;
+      color: rgba(251, 246, 236, 0.85);
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 26px 24px;
+      margin-bottom: 20px;
+    }
+
+    .card-title {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+
+    .card-title h2 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.65rem;
+      margin: 0;
+      color: var(--burgundy-dark);
+    }
+
+    .target-badge {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--pine);
+      background: rgba(29, 77, 58, 0.1);
+      border: 1px solid rgba(29, 77, 58, 0.25);
+      padding: 5px 12px;
+      border-radius: 999px;
+    }
+
+    /* Countdown Grid */
+    .countdown-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin: 18px 0 16px;
+    }
+
+    .unit {
+      background: linear-gradient(180deg, #3c101f 0%, #240912 100%);
+      border: 1px solid rgba(214, 169, 82, 0.45);
+      border-radius: 16px;
+      padding: 16px 8px;
+      text-align: center;
+      color: #fffaf0;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1);
+    }
+
+    .unit .num {
+      display: block;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(2.1rem, 6vw, 3.2rem);
+      font-weight: 700;
+      line-height: 1;
+      color: var(--gold-light);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .unit .lbl {
+      display: block;
+      margin-top: 6px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: rgba(251, 246, 236, 0.72);
+    }
+
+    .live-banner {
+      display: none;
+      background: linear-gradient(135deg, #9c182e, #6e1629);
+      color: #fffaf0;
+      border-radius: 14px;
+      padding: 16px 18px;
+      text-align: center;
+      margin-bottom: 16px;
+      border: 1px solid var(--gold);
+    }
+    .live-banner.show { display: block; }
+    .live-banner strong { display: block; font-size: 1.1rem; margin-bottom: 4px; }
+
+    .status-note {
+      background: #f4ebda;
+      border-left: 4px solid var(--gold);
+      border-radius: 10px;
+      padding: 12px 15px;
+      font-size: 0.94rem;
+      line-height: 1.5;
+      color: var(--ink);
+    }
+
+    .fine-print {
+      margin-top: 10px;
+      font-size: 0.82rem;
+      color: var(--ink-soft);
+      line-height: 1.5;
+    }
+
+    /* Nudge section */
+    .urgency-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .u-tab {
+      appearance: none;
+      border: 1.5px solid rgba(110, 22, 41, 0.2);
+      background: #fffdf8;
+      color: var(--ink);
+      border-radius: 12px;
+      padding: 10px 8px;
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      text-align: center;
+    }
+    .u-tab:hover { border-color: var(--burgundy); }
+    .u-tab.active {
+      background: var(--burgundy);
+      color: #fffaf0;
+      border-color: var(--burgundy);
+      box-shadow: 0 6px 14px rgba(110, 22, 41, 0.25);
+    }
+
+    .msg-preview {
+      background: #fffdf9;
+      border: 1px dashed rgba(110, 22, 41, 0.35);
+      border-radius: 12px;
+      padding: 14px 16px;
+      font-size: 0.92rem;
+      line-height: 1.55;
+      color: var(--ink);
+      margin-bottom: 16px;
+      white-space: pre-line;
+    }
+    .msg-preview .subj {
+      font-weight: 700;
+      color: var(--burgundy);
+      margin-bottom: 6px;
+      display: block;
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .btn {
+      flex: 1 1 200px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 18px;
+      border-radius: 12px;
+      border: none;
+      font-family: inherit;
+      font-size: 0.94rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+      text-align: center;
+    }
+    .btn:active { transform: translateY(1px); }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--burgundy), var(--burgundy-dark));
+      color: #fffaf0;
+      box-shadow: 0 8px 20px rgba(110, 22, 41, 0.28);
+    }
+    .btn-primary:hover { box-shadow: 0 10px 24px rgba(110, 22, 41, 0.4); }
+
+    .btn-pine {
+      background: linear-gradient(135deg, var(--emerald), var(--pine));
+      color: #fffaf0;
+      box-shadow: 0 8px 18px rgba(29, 77, 58, 0.25);
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, #e2b862, #c8963c);
+      color: #241418;
+      box-shadow: 0 8px 18px rgba(200, 150, 60, 0.28);
+    }
+
+    .btn-ghost {
+      background: #f4ebda;
+      color: var(--burgundy-dark);
+      border: 1px solid rgba(110, 22, 41, 0.2);
+    }
+
+    .toast {
+      margin-top: 10px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--pine);
+      min-height: 20px;
+    }
+
+    /* Theatre photo & play info */
+    .play-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 1fr;
+      gap: 20px;
+      align-items: center;
+    }
+    .play-photo {
+      width: 100%;
+      border-radius: 14px;
+      display: block;
+      box-shadow: 0 10px 26px rgba(36, 20, 24, 0.2);
+      border: 2px solid rgba(214, 169, 82, 0.5);
+    }
+    .play-meta p {
+      margin: 0 0 10px;
+      font-size: 0.93rem;
+      line-height: 1.55;
+      color: var(--ink-soft);
+    }
+    .play-meta strong { color: var(--ink); }
+
+    /* Checklist */
+    .checklist {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: grid;
+      gap: 10px;
+    }
+    .checklist li label {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 11px 14px;
+      border-radius: 12px;
+      background: #fffdf8;
+      border: 1px solid rgba(36, 20, 24, 0.1);
+      cursor: pointer;
+      font-size: 0.94rem;
+      line-height: 1.45;
+      transition: background 0.15s ease;
+    }
+    .checklist li label:hover { background: #f8f0e1; }
+    .checklist input[type="checkbox"] {
+      width: 19px;
+      height: 19px;
+      accent-color: var(--pine);
+      margin-top: 2px;
+      flex-shrink: 0;
+    }
+    .checklist li.done label {
+      text-decoration: line-through;
+      color: var(--ink-soft);
+      background: rgba(44, 122, 91, 0.08);
+      border-color: rgba(44, 122, 91, 0.25);
+    }
+
+    .celebrate-box {
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid rgba(36, 20, 24, 0.1);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    footer {
+      text-align: center;
+      color: rgba(251, 246, 236, 0.65);
+      font-size: 0.85rem;
+      margin-top: 24px;
+    }
+    footer a {
+      color: var(--gold-light);
+      text-decoration: none;
+    }
+
+    @media (max-width: 640px) {
+      .countdown-grid { grid-template-columns: repeat(2, 1fr); }
+      .urgency-tabs { grid-template-columns: 1fr; }
+      .play-grid { grid-template-columns: 1fr; }
+      .card { padding: 20px 16px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="snow" id="snow" aria-hidden="true"></div>
+
+  <main class="wrap">
+    <header class="hero">
+      <div class="pill">🎄 Vánoční mise pro Žabičku Evičku 🐸👑</div>
+      <h1>Operace <span class="gold">HANA</span></h1>
+      <p class="subtitle">
+        Hana v Divadle na Vinohradech je vyprodaná rychleji než kapr 23. prosince.
+        Ale každého <strong>15. v měsíci v 10:00</strong> se otevírá online lov na další měsíc —
+        a tady běží hlídací pes, aby Zdeněk nezaspal!
+      </p>
+    </header>
+
+    <!-- Countdown Card -->
+    <section class="card" aria-labelledby="countdown-heading">
+      <div class="card-title">
+        <h2 id="countdown-heading">⏳ Odpočet do dalšího předprodeje</h2>
+        <span class="target-badge" id="target-date-badge">Načítám termín…</span>
+      </div>
+
+      <div class="live-banner" id="live-banner">
+        <strong>🚨 LOV VSTUPENEK PRÁVĚ BĚŽÍ!</strong>
+        Dnes je 15. — volej Zdeňkovi, žhavte myši a klikejte na vstupenky hned teď!
+      </div>
+
+      <div class="countdown-grid" role="timer" aria-live="polite">
+        <div class="unit"><span class="num" id="cd-days">--</span><span class="lbl">Dnů</span></div>
+        <div class="unit"><span class="num" id="cd-hours">--</span><span class="lbl">Hodin</span></div>
+        <div class="unit"><span class="num" id="cd-mins">--</span><span class="lbl">Minut</span></div>
+        <div class="unit"><span class="num" id="cd-secs">--</span><span class="lbl">Sekund</span></div>
+      </div>
+
+      <div class="status-note" id="status-note">
+        Počítám přesný čas na pražských hodinách…
+      </div>
+
+      <p class="fine-print">
+        💡 Tip: Pokud 15. vyjde na víkend nebo svátek, Divadlo na Vinohradech někdy posune start o den dopředu či dozadu — mrkněte pro jistotu na stránku vstupenek i den předem.
+      </p>
+
+      <div class="btn-row" style="margin-top: 16px;">
+        <a class="btn btn-gold" href="https://www.divadlonavinohradech.com/vstupenky-na-predstaveni/HANA" target="_blank" rel="noopener">
+          🎟️ Otevřít vstupenky HANA
+        </a>
+        <button class="btn btn-pine" id="btn-ics" type="button">
+          📅 Stáhnout alarm do kalendáře (.ics)
+        </button>
+      </div>
+    </section>
+
+    <!-- Nudge Zdenek Card -->
+    <section class="card" aria-labelledby="nudge-heading">
+      <div class="card-title">
+        <h2 id="nudge-heading">🔔 Pošťouchnout Zdeňka</h2>
+        <span class="target-badge">Aby 15. nezapomněl</span>
+      </div>
+
+      <p style="margin: 0 0 12px; font-size: 0.94rem; color: var(--ink-soft);">
+        Vyber si, jak moc jemně nebo rázně máš dnes náladu Zdeňkovi připomenout, že tě bere na <strong>Hanu</strong>:
+      </p>
+
+      <div class="urgency-tabs" role="tablist">
+        <button class="u-tab active" type="button" data-level="sweet">🐸 Milá žabička</button>
+        <button class="u-tab" type="button" data-level="firm">⏰ Jemné varování</button>
+        <button class="u-tab" type="button" data-level="alarm">🚨 Červený poplach</button>
+      </div>
+
+      <div class="msg-preview" id="msg-preview"></div>
+
+      <div class="btn-row">
+        <a class="btn btn-primary" id="btn-mailto" href="#">
+          ✉️ Poslat připomínku e-mailem
+        </a>
+        <button class="btn btn-ghost" id="btn-copy" type="button">
+          📋 Zkopírovat do WhatsAppu / SMS
+        </button>
+        <button class="btn btn-ghost" id="btn-share" type="button" style="display:none;">
+          📤 Sdílet z mobilu
+        </button>
+      </div>
+      <div class="toast" id="nudge-toast" role="status" aria-live="polite"></div>
+    </section>
+
+    <!-- Play info + Photo -->
+    <section class="card" aria-labelledby="play-heading">
+      <div class="card-title">
+        <h2 id="play-heading">🎭 Na co se vlastně chystáme?</h2>
+        <span class="target-badge">Divadlo na Vinohradech</span>
+      </div>
+      <div class="play-grid">
+        <img class="play-photo" src="../assets/hana-scene.jpg" alt="Scéna z inscenace HANA v Divadle na Vinohradech — Andrea Elsnerová" />
+        <div class="play-meta">
+          <p><strong>HANA</strong> — silná divadelní dramatizace bestselleru <strong>Aleny Mornštajnové</strong> v režii Petra Svojtky.</p>
+          <p>V titulní roli exceluje <strong>Andrea Elsnerová</strong> (nominace na Cenu Thálie) po boku Zuzany Vejvodové a Kryštofa Rímského.</p>
+          <p>A protože jsi zvládla složit i vánoční puzzle, ty nejlepší lístky v sále budou naše — stačí 15. ráno nenechat Zdeňka usnout na vavřínech!</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Battle Checklist -->
+    <section class="card" aria-labelledby="check-heading">
+      <div class="card-title">
+        <h2 id="check-heading">✅ Bojový checklist na 15. v 10:00</h2>
+        <span class="target-badge" id="check-progress">0 / 5 hotovo</span>
+      </div>
+
+      <ul class="checklist" id="checklist">
+        <li><label><input type="checkbox" data-id="c1" /><span>Zdeněk má alarm v kalendáři (14. večer + 15. v 9:45)</span></label></li>
+        <li><label><input type="checkbox" data-id="c2" /><span>Vybrali jsme spolu 2–3 volné večery na příští měsíc</span></label></li>
+        <li><label><input type="checkbox" data-id="c3" /><span>Platební karta leží vedle klávesnice a internet frčí</span></label></li>
+        <li><label><input type="checkbox" data-id="c4" /><span>Úderem 10:00 lovíme dvě super místa v hledišti</span></label></li>
+        <li><label><input type="checkbox" data-id="c5" /><span>Lístky jsou v e-mailu — slavíme skleničkou vína! 🥂</span></label></li>
+      </ul>
+
+      <div class="celebrate-box">
+        <span style="font-size: 0.9rem; color: var(--ink-soft);">Povedlo se ulovit vstupenky?</span>
+        <button class="btn btn-gold" id="btn-won" type="button" style="flex: 0 1 auto; padding: 10px 18px;">
+          🎉 Hurá, už máme lístky!
+        </button>
+      </div>
+      <div class="toast" id="won-toast" role="status" aria-live="polite"></div>
+    </section>
+
+    <footer>
+      S láskou k Vánocům pro Žabičku Evičku připravil Zdeněk 🎄🐸👑 ·
+      <a href="../vecere/">Druhý vánoční dárek →</a>
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      const TICKET_URL = 'https://www.divadlonavinohradech.com/vstupenky-na-predstaveni/HANA';
+      const RECIPIENT = ['zhejnak', 'gmail.com'].join('@');
+      const MONTHS_GEN = [
+        'ledna', 'února', 'března', 'dubna', 'května', 'června',
+        'července', 'srpna', 'září', 'října', 'listopadu', 'prosince'
+      ];
+
+      // Subtle snowflakes
+      const snow = document.getElementById('snow');
+      const glyphs = ['❄', '✦', '·', '✧'];
+      for (let i = 0; i < 24; i++) {
+        const el = document.createElement('span');
+        el.className = 'flake';
+        el.textContent = glyphs[i % glyphs.length];
+        el.style.left = (Math.random() * 100).toFixed(1) + '%';
+        el.style.fontSize = (9 + Math.random() * 9).toFixed(0) + 'px';
+        el.style.animationDuration = (11 + Math.random() * 14).toFixed(1) + 's';
+        el.style.animationDelay = (-Math.random() * 18).toFixed(1) + 's';
+        snow.appendChild(el);
+      }
+
+      // Compute next 15th at 10:00 local Prague time
+      function getNextDrop(now) {
+        const y = now.getFullYear();
+        const m = now.getMonth();
+        const thisMonth15 = new Date(y, m, 15, 10, 0, 0, 0);
+        const isLiveWindow =
+          now.getDate() === 15 &&
+          now.getHours() >= 10 &&
+          now.getHours() < 18;
+
+        if (isLiveWindow) {
+          return { target: thisMonth15, isLive: true };
+        }
+        if (now < thisMonth15) {
+          return { target: thisMonth15, isLive: false };
+        }
+        const nextMonth15 = new Date(y, m + 1, 15, 10, 0, 0, 0);
+        return { target: nextMonth15, isLive: false };
+      }
+
+      function formatCzechDate(d) {
+        return `${d.getDate()}. ${MONTHS_GEN[d.getMonth()]} ${d.getFullYear()} v 10:00`;
+      }
+
+      let currentTarget = getNextDrop(new Date()).target;
+      let currentLevel = 'sweet';
+
+      function getMessages(dateStr) {
+        return {
+          sweet: {
+            subject: `🐸 Připomínka od Žabičky Evičky: HANA ${dateStr}`,
+            body:
+              `Ahoj lásko,\n\n` +
+              `jen tě něžně šťouchám pacičkou — ${dateStr} se otevírá online předprodej na představení HANA v Divadle na Vinohradech!\n\n` +
+              `Ať nám ta nejlepší místa zase neutečou. Tady máš přímý odkaz:\n${TICKET_URL}\n\n` +
+              `Tvoje natěšená Žabička Evička 🐸👑`
+          },
+          firm: {
+            subject: `⏰ Pozor Zdeňku! Předprodej HANA startuje ${dateStr}`,
+            body:
+              `Ahoj Zdeňku,\n\n` +
+              `blíží se ${dateStr} — oficiální den lovu vstupenek na HANU! Připrav si prosím kafe, rychlý prst na myši a platební kartu.\n\n` +
+              `Vstupenky tady:\n${TICKET_URL}\n\n` +
+              `Kontrolní systém Žabičky Evičky ⏰🎭`
+          },
+          alarm: {
+            subject: `🚨 ČERVENÝ POPLACH: KUPUJEME HANU (${dateStr})!`,
+            body:
+              `ZDEŇKU, POHOTOVOST! 🚨\n\n` +
+              `Termín ${dateStr} je za rohem a Hana bývá pryč během pár minut. Všechno ostatní počká — divadlo volá!\n\n` +
+              `Klikni hned sem:\n${TICKET_URL}\n\n` +
+              `Jinak budeš za trest skládat to puzzle ještě jednou! 🐸🔥\nTvoje Evička`
+          }
+        };
+      }
+
+      function updateNudgeUI() {
+        const dateStr = formatCzechDate(currentTarget);
+        const msg = getMessages(dateStr)[currentLevel];
+        const preview = document.getElementById('msg-preview');
+        preview.innerHTML = '';
+        const subj = document.createElement('span');
+        subj.className = 'subj';
+        subj.textContent = 'Předmět: ' + msg.subject;
+        preview.appendChild(subj);
+        preview.appendChild(document.createTextNode(msg.body));
+
+        const mailto = `mailto:${RECIPIENT}?subject=${encodeURIComponent(msg.subject)}&body=${encodeURIComponent(msg.body)}`;
+        document.getElementById('btn-mailto').setAttribute('href', mailto);
+      }
+
+      function tick() {
+        const now = new Date();
+        const { target, isLive } = getNextDrop(now);
+        const changed = target.getTime() !== currentTarget.getTime();
+        currentTarget = target;
+
+        document.getElementById('target-date-badge').textContent = 'Cíl: ' + formatCzechDate(target);
+        const banner = document.getElementById('live-banner');
+
+        if (isLive) {
+          banner.classList.add('show');
+          ['cd-days', 'cd-hours', 'cd-mins', 'cd-secs'].forEach((id) => {
+            document.getElementById(id).textContent = '00';
+          });
+          document.getElementById('status-note').textContent =
+            '🚨 Právě probíhá den D! Klikni na zlaté tlačítko výše a pošťouchni Zdeňka, ať uloví nejlepší místa!';
+        } else {
+          banner.classList.remove('show');
+          const diff = Math.max(0, target.getTime() - now.getTime());
+          const days = Math.floor(diff / 86400000);
+          const hours = Math.floor((diff % 86400000) / 3600000);
+          const mins = Math.floor((diff % 3600000) / 60000);
+          const secs = Math.floor((diff % 60000) / 1000);
+
+          document.getElementById('cd-days').textContent = String(days).padStart(2, '0');
+          document.getElementById('cd-hours').textContent = String(hours).padStart(2, '0');
+          document.getElementById('cd-mins').textContent = String(mins).padStart(2, '0');
+          document.getElementById('cd-secs').textContent = String(secs).padStart(2, '0');
+
+          let mood = '';
+          if (days > 14) {
+            mood = '🎄 Zatím klídek — můžeš v klidu ujídat cukroví, ale alarm do kalendáře si radši ulož hned teď.';
+          } else if (days >= 4) {
+            mood = '🐸 Už se to pomalu blíží! Ideální chvíle sladit si se Zdeňkem volné večery na příští měsíc.';
+          } else if (days >= 1) {
+            mood = '⏰ POHOTOVOST! Do startu prodeje zbývají poslední dny — určitě Zdeňkovi pošli připomínku!';
+          } else {
+            mood = '🔥 DNES JE TEN DEN! Za pár hodin úderem 10:00 lovíme vstupenky na Hanu!';
+          }
+          document.getElementById('status-note').textContent = mood;
+        }
+
+        if (changed) updateNudgeUI();
+      }
+
+      // Urgency tabs
+      document.querySelectorAll('.u-tab').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.u-tab').forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          currentLevel = btn.dataset.level;
+          updateNudgeUI();
+        });
+      });
+
+      // Copy button
+      const toast = document.getElementById('nudge-toast');
+      document.getElementById('btn-copy').addEventListener('click', async () => {
+        const msg = getMessages(formatCzechDate(currentTarget))[currentLevel];
+        const full = `${msg.subject}\n\n${msg.body}`;
+        try {
+          await navigator.clipboard.writeText(full);
+          toast.textContent = '✅ Hláška zkopírována — stačí vložit Zdeňkovi do WhatsAppu nebo SMS!';
+        } catch {
+          toast.textContent = 'ℹ️ Zkopíruj text výše ručně (prohlížeč nepovolil schránku).';
+        }
+      });
+
+      // Native mobile share
+      if (navigator.share) {
+        const shareBtn = document.getElementById('btn-share');
+        shareBtn.style.display = 'inline-flex';
+        shareBtn.addEventListener('click', async () => {
+          const msg = getMessages(formatCzechDate(currentTarget))[currentLevel];
+          try {
+            await navigator.share({ title: msg.subject, text: msg.body, url: TICKET_URL });
+          } catch {}
+        });
+      }
+
+      // ICS generator
+      function pad2(n) { return String(n).padStart(2, '0'); }
+      function toLocalIcs(d) {
+        return (
+          d.getFullYear() +
+          pad2(d.getMonth() + 1) +
+          pad2(d.getDate()) +
+          'T' +
+          pad2(d.getHours()) +
+          pad2(d.getMinutes()) +
+          pad2(d.getSeconds())
+        );
+      }
+
+      document.getElementById('btn-ics').addEventListener('click', () => {
+        const start = new Date(currentTarget.getTime());
+        const end = new Date(start.getTime() + 30 * 60000);
+        const stamp = toLocalIcs(new Date());
+        const ics = [
+          'BEGIN:VCALENDAR',
+          'VERSION:2.0',
+          'PRODID:-//Operace HANA//Vanoce pro Evicku//CS',
+          'BEGIN:VEVENT',
+          `UID:operace-hana-${start.getFullYear()}-${start.getMonth() + 1}@evicka`,
+          `DTSTAMP:${stamp}`,
+          `DTSTART:${toLocalIcs(start)}`,
+          `DTEND:${toLocalIcs(end)}`,
+          'SUMMARY:🎭 Lov vstupenek na HANU (Divadlo na Vinohradech)',
+          `DESCRIPTION:Otevírá se online prodej vstupenek na představení HANA pro Žabičku Evičku! Odkaz: ${TICKET_URL}`,
+          `URL:${TICKET_URL}`,
+          'BEGIN:VALARM',
+          'TRIGGER:-P1D',
+          'ACTION:DISPLAY',
+          'DESCRIPTION:Zítra v 10:00 startuje předprodej vstupenek na HANU! Připomeň to Zdeňkovi!',
+          'END:VALARM',
+          'BEGIN:VALARM',
+          'TRIGGER:-PT15M',
+          'ACTION:DISPLAY',
+          'DESCRIPTION:Za 15 minut (v 10:00) kupujeme vstupenky na HANU!',
+          'END:VALARM',
+          'END:VEVENT',
+          'END:VCALENDAR'
+        ].join('\r\n');
+
+        const blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `operace-hana-${start.getFullYear()}-${pad2(start.getMonth() + 1)}-15.ics`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+        toast.textContent = '📅 Alarm uložen! Otevři stažený soubor a přidej ho do kalendáře.';
+      });
+
+      // Checklist persistence
+      const STORAGE_KEY = 'operace-hana-checklist-v1';
+      let saved = {};
+      try { saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}'); } catch {}
+
+      function refreshChecklist() {
+        const boxes = document.querySelectorAll('#checklist input[type="checkbox"]');
+        let done = 0;
+        boxes.forEach((cb) => {
+          const li = cb.closest('li');
+          if (cb.checked) {
+            done++;
+            li.classList.add('done');
+          } else {
+            li.classList.remove('done');
+          }
+        });
+        document.getElementById('check-progress').textContent = `${done} / ${boxes.length} hotovo`;
+      }
+
+      document.querySelectorAll('#checklist input[type="checkbox"]').forEach((cb) => {
+        cb.checked = Boolean(saved[cb.dataset.id]);
+        cb.addEventListener('change', () => {
+          saved[cb.dataset.id] = cb.checked;
+          try { localStorage.setItem(STORAGE_KEY, JSON.stringify(saved)); } catch {}
+          refreshChecklist();
+        });
+      });
+      refreshChecklist();
+
+      // Celebrate button
+      document.getElementById('btn-won').addEventListener('click', () => {
+        document.getElementById('won-toast').textContent =
+          '🥂 Jooo!! Mise splněna! Žabička Evička a Zdeněk jdou na Hanu — připrav si kapesníčky i krásné šaty! 🎭✨';
+      });
+
+      tick();
+      updateNudgeUI();
+      setInterval(tick, 1000);
+    })();
+  </script>
+</body>
+</html>
