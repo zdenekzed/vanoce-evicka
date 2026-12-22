@@ -145,32 +145,27 @@
       margin: 0 0 3.5mm;
     }
 
-    /* Photo collage per half */
-    .photo-duo {
+    /* Split 50/50 Christmas gastro collage */
+    .collage-half {
       position: relative;
-      height: 54mm;
+      height: 58mm;
       margin-bottom: 3.5mm;
+      border-radius: 3.5mm;
+      overflow: hidden;
+      border: 0.7mm solid #d8ab51;
+      background: #1c1816;
     }
-    .photo-main {
-      width: 100%;
+    .collage-half img {
+      position: absolute;
+      top: 0;
+      width: 200%;
       height: 100%;
       object-fit: cover;
-      border-radius: 3.5mm;
+      object-position: center center;
       display: block;
-      border: 0.7mm solid #d8ab51;
     }
-    .photo-inset {
-      position: absolute;
-      bottom: -3mm;
-      width: 25mm;
-      height: 25mm;
-      border-radius: 50%;
-      object-fit: cover;
-      border: 1mm solid #fbf7ef;
-      outline: 0.5mm solid #d8ab51;
-    }
-    .half-filema .photo-inset { left: 3mm; }
-    .half-umateje .photo-inset { right: 3mm; }
+    .half-filema .collage-half img { left: 0; }
+    .half-umateje .collage-half img { right: 0; }
 
     .menu-list {
       list-style: none;
@@ -316,9 +311,8 @@
             <h2 class="r-name">FILEMA Greek Cuisine</h2>
             <p class="r-sub">Kousek slunečného Řecka uprostřed zimy · Praha 5 – Košíře</p>
 
-            <div class="photo-duo">
-              <img class="photo-main" src="../assets/filema-interior.jpg" alt="Interiér řecké restaurace FILEMA" />
-              <img class="photo-inset" src="../assets/filema-dish.jpg" alt="Řecké jídlo ve FILEMA" />
+            <div class="collage-half">
+              <img src="../assets/vecere-collage.jpg" alt="Vánoční středomořská gastro koláž — 50 % řecké slunce" />
             </div>
 
             <ul class="menu-list">
@@ -337,9 +331,8 @@
             <h2 class="r-name">Restaurace U Matěje</h2>
             <p class="r-sub">Poctivá česká a rakousko-uherská kuchyně Jana Punčocháře</p>
 
-            <div class="photo-duo">
-              <img class="photo-main" src="../assets/umateje-table.jpg" alt="Stůl plný dobrot v restauraci U Matěje" />
-              <img class="photo-inset" src="../assets/umateje-garden.jpg" alt="Restaurace U Matěje" />
+            <div class="collage-half">
+              <img src="../assets/vecere-collage.jpg" alt="Vánoční česká zimní gastro koláž — 50 % česká zima" />
             </div>
 
             <ul class="menu-list">

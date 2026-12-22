@@ -233,7 +233,7 @@ def build_hana_html(qr_hana: str) -> str:
       width: 100%;
       height: 100%;
       object-fit: cover;
-      object-position: center 22%;
+      object-position: center center;
       display: block;
     }}
     .v-photo-caption {{
@@ -478,7 +478,7 @@ def build_hana_html(qr_hana: str) -> str:
       width: 100%;
       height: 100%;
       object-fit: cover;
-      object-position: center 20%;
+      object-position: center center;
       display: block;
     }}
     .pz-photo-tag {{
@@ -587,10 +587,10 @@ def build_hana_html(qr_hana: str) -> str:
         </header>
 
         <div class="v-photo-frame">
-          <img src="../assets/hana-scene.jpg" alt="HANA — Divadlo na Vinohradech" />
+          <img src="../assets/hana-collage.jpg" alt="Tajemná vánoční divadelní koláž — Operace HANA" />
           <div class="v-stamp">15. V MĚSÍCI · 10:00 LOV!</div>
           <div class="v-photo-caption">
-            <span><strong>HANA</strong> · režie Petr Svojtka · v hlavní roli Andrea Elsnerová</span>
+            <span><strong>Operace HANA</strong> · Divadlo na Vinohradech · Alena Mornštajnová</span>
             <span>🎭 2 vstupenky na výběr termínu</span>
           </div>
         </div>
@@ -670,10 +670,10 @@ def build_hana_html(qr_hana: str) -> str:
           </div>
         </div>
 
-        <!-- Iconic HANA theatre photo -->
+        <!-- Mysterious Christmas theatre collage inside puzzle -->
         <div class="pz-photo">
-          <img src="../assets/hana-scene.jpg" alt="HANA — scéna z představení" />
-          <div class="pz-photo-tag">✨ Andrea Elsnerová v titulní roli · Vánoce pro Žabičku Evičku 🐸👑</div>
+          <img src="../assets/hana-collage.jpg" alt="Vánoční divadelní puzzle — Operace HANA" />
+          <div class="pz-photo-tag">✨ Tajemná vánoční divadelní mise · Pro Žabičku Evičku 🐸👑</div>
         </div>
 
         <!-- Central QR split across puzzle seams -->
@@ -855,32 +855,27 @@ def build_vecere_html(qr_vecere: str) -> str:
       margin: 0 0 3.5mm;
     }}
 
-    /* Photo collage per half */
-    .photo-duo {{
+    /* Split 50/50 Christmas gastro collage */
+    .collage-half {{
       position: relative;
-      height: 54mm;
+      height: 58mm;
       margin-bottom: 3.5mm;
+      border-radius: 3.5mm;
+      overflow: hidden;
+      border: 0.7mm solid #d8ab51;
+      background: #1c1816;
     }}
-    .photo-main {{
-      width: 100%;
+    .collage-half img {{
+      position: absolute;
+      top: 0;
+      width: 200%;
       height: 100%;
       object-fit: cover;
-      border-radius: 3.5mm;
+      object-position: center center;
       display: block;
-      border: 0.7mm solid #d8ab51;
     }}
-    .photo-inset {{
-      position: absolute;
-      bottom: -3mm;
-      width: 25mm;
-      height: 25mm;
-      border-radius: 50%;
-      object-fit: cover;
-      border: 1mm solid #fbf7ef;
-      outline: 0.5mm solid #d8ab51;
-    }}
-    .half-filema .photo-inset {{ left: 3mm; }}
-    .half-umateje .photo-inset {{ right: 3mm; }}
+    .half-filema .collage-half img {{ left: 0; }}
+    .half-umateje .collage-half img {{ right: 0; }}
 
     .menu-list {{
       list-style: none;
@@ -1026,9 +1021,8 @@ def build_vecere_html(qr_vecere: str) -> str:
             <h2 class="r-name">FILEMA Greek Cuisine</h2>
             <p class="r-sub">Kousek slunečného Řecka uprostřed zimy · Praha 5 – Košíře</p>
 
-            <div class="photo-duo">
-              <img class="photo-main" src="../assets/filema-interior.jpg" alt="Interiér řecké restaurace FILEMA" />
-              <img class="photo-inset" src="../assets/filema-dish.jpg" alt="Řecké jídlo ve FILEMA" />
+            <div class="collage-half">
+              <img src="../assets/vecere-collage.jpg" alt="Vánoční středomořská gastro koláž — 50 % řecké slunce" />
             </div>
 
             <ul class="menu-list">
@@ -1047,9 +1041,8 @@ def build_vecere_html(qr_vecere: str) -> str:
             <h2 class="r-name">Restaurace U Matěje</h2>
             <p class="r-sub">Poctivá česká a rakousko-uherská kuchyně Jana Punčocháře</p>
 
-            <div class="photo-duo">
-              <img class="photo-main" src="../assets/umateje-table.jpg" alt="Stůl plný dobrot v restauraci U Matěje" />
-              <img class="photo-inset" src="../assets/umateje-garden.jpg" alt="Restaurace U Matěje" />
+            <div class="collage-half">
+              <img src="../assets/vecere-collage.jpg" alt="Vánoční česká zimní gastro koláž — 50 % česká zima" />
             </div>
 
             <ul class="menu-list">

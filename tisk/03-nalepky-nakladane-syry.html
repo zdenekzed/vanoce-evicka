@@ -1,0 +1,923 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vánoční etikety a ozdobné pásky — Nakládaný Hermelín &amp; Romadur</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600;1,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    @page {
+      size: A4 landscape;
+      margin: 0;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+    }
+
+    :root {
+      --herm-dark: #163d2d;
+      --herm-mid: #235942;
+      --herm-soft: #eef5f0;
+      --roma-dark: #5b1323;
+      --roma-mid: #7d1d32;
+      --roma-soft: #faf0f1;
+      --gold: #c6963c;
+      --gold-light: #e8c97f;
+      --cream: #fcf8ef;
+      --paper-border: #d7c7a5;
+      --ink: #241c17;
+      --ink-soft: #5c5047;
+    }
+
+    body {
+      margin: 0;
+      background: #cfc6b9;
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--ink);
+    }
+
+    /* Screen-only control bar */
+    .toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: #1d1512;
+      color: #fbf6ec;
+      padding: 12px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      border-bottom: 2px solid var(--gold);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+    }
+    .toolbar-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      font-size: 13px;
+    }
+    .toolbar-title {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 20px;
+      font-weight: 700;
+      color: #f4dca1;
+      margin-right: 4px;
+    }
+    .toolbar label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      color: #dfd3be;
+    }
+    .toolbar input {
+      background: #2e231e;
+      border: 1px solid rgba(232, 201, 127, 0.45);
+      color: #fffaf0;
+      border-radius: 7px;
+      padding: 5px 9px;
+      font-family: inherit;
+      font-size: 12px;
+      width: 125px;
+    }
+    .toolbar input#inp-sign { width: 155px; }
+    .btn-print {
+      background: linear-gradient(135deg, #e2b862, #c69135);
+      color: #21150d;
+      border: none;
+      border-radius: 9px;
+      padding: 9px 18px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .btn-print:hover { filter: brightness(1.06); }
+
+    .screen-note {
+      max-width: 297mm;
+      margin: 12px auto 0;
+      padding: 8px 14px;
+      background: #f5ecdc;
+      border: 1px dashed #9d7b38;
+      border-radius: 8px;
+      font-size: 12.5px;
+      color: #463517;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    @media print {
+      .no-print { display: none !important; }
+      body { background: #ffffff; }
+    }
+
+    /* A4 LANDSCAPE SHEET */
+    .sheet {
+      width: 297mm;
+      height: 210mm;
+      background: #ffffff;
+      margin: 0 auto;
+      position: relative;
+      overflow: hidden;
+      page-break-after: always;
+      break-after: page;
+    }
+    .sheet:last-child {
+      page-break-after: auto;
+      break-after: auto;
+    }
+    @media screen {
+      .sheet {
+        margin: 14px auto 20px;
+        box-shadow: 0 18px 44px rgba(0, 0, 0, 0.25);
+      }
+    }
+
+    /* ============================================================
+       PAGE 1: 4x POLOVIČNÍ A5 (A6 — 137 × 95 mm) ETIKETY NA SKLENICE
+       ============================================================ */
+    .sheet-a6 {
+      padding: 7mm 8.5mm;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: 1fr 1fr;
+      gap: 6mm;
+    }
+
+    .label-a6 {
+      width: 137mm;
+      height: 95mm;
+      border: 0.35mm dashed #b4a386;
+      border-radius: 3.5mm;
+      padding: 2.2mm;
+      position: relative;
+      background: var(--cream);
+      display: flex;
+    }
+
+    .label-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: 2.4mm;
+      padding: 3.8mm 5mm 3.4mm;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+    }
+
+    .theme-herm .label-inner {
+      background:
+        radial-gradient(circle at 88% 18%, rgba(35, 89, 66, 0.09), transparent 45%),
+        radial-gradient(circle at 12% 85%, rgba(198, 150, 60, 0.12), transparent 45%),
+        var(--cream);
+      border: 0.85mm solid var(--herm-dark);
+      box-shadow: inset 0 0 0 1.3mm var(--cream), inset 0 0 0 1.65mm var(--gold);
+    }
+
+    .theme-roma .label-inner {
+      background:
+        radial-gradient(circle at 88% 18%, rgba(125, 29, 50, 0.09), transparent 45%),
+        radial-gradient(circle at 12% 85%, rgba(198, 150, 60, 0.13), transparent 45%),
+        var(--cream);
+      border: 0.85mm solid var(--roma-dark);
+      box-shadow: inset 0 0 0 1.3mm var(--cream), inset 0 0 0 1.65mm var(--gold);
+    }
+
+    .corner {
+      position: absolute;
+      font-size: 9pt;
+      color: var(--gold);
+      line-height: 1;
+    }
+    .c-tl { top: 2.4mm; left: 3mm; }
+    .c-tr { top: 2.4mm; right: 3mm; }
+    .c-bl { bottom: 2.4mm; left: 3mm; }
+    .c-br { bottom: 2.4mm; right: 3mm; }
+
+    .lbl-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 3mm;
+      padding: 0 2mm;
+    }
+
+    .lbl-kicker {
+      display: inline-block;
+      font-size: 6.7pt;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 1mm 3.2mm;
+      border-radius: 99px;
+    }
+    .theme-herm .lbl-kicker { background: var(--herm-dark); color: #f6e2b4; }
+    .theme-roma .lbl-kicker { background: var(--roma-dark); color: #f6e2b4; }
+
+    .lbl-year {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 9.5pt;
+      font-style: italic;
+      font-weight: 700;
+      color: #8c6623;
+    }
+
+    .lbl-main {
+      display: grid;
+      grid-template-columns: 33mm 1fr;
+      gap: 3.5mm;
+      align-items: center;
+      padding: 0 1.5mm;
+    }
+
+    .art-medallion {
+      width: 33mm;
+      height: 33mm;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      position: relative;
+      overflow: hidden;
+      background: var(--cream);
+    }
+    .theme-herm .art-medallion {
+      border: 0.6mm solid var(--herm-mid);
+      outline: 0.45mm dashed var(--gold);
+      outline-offset: 1mm;
+    }
+    .theme-roma .art-medallion {
+      border: 0.6mm solid var(--roma-mid);
+      outline: 0.45mm dashed var(--gold);
+      outline-offset: 1mm;
+    }
+    .art-medallion img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 50%;
+      display: block;
+    }
+
+    .lbl-copy {
+      text-align: left;
+    }
+    .lbl-title {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 22.5pt;
+      font-weight: 700;
+      line-height: 0.96;
+      margin: 0 0 1.5mm;
+    }
+    .theme-herm .lbl-title { color: var(--herm-dark); }
+    .theme-roma .lbl-title { color: var(--roma-dark); }
+
+    .lbl-wish {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 11.4pt;
+      font-style: italic;
+      font-weight: 600;
+      line-height: 1.24;
+      color: #362519;
+      margin: 0 0 2mm;
+    }
+
+    .lbl-note {
+      font-size: 7.2pt;
+      line-height: 1.38;
+      color: var(--ink-soft);
+      margin: 0;
+    }
+    .lbl-note strong { color: var(--ink); }
+
+    .lbl-bottom {
+      border-top: 0.35mm dashed rgba(156, 118, 46, 0.55);
+      padding: 2mm 2mm 0;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 3mm;
+      font-size: 7pt;
+      color: #5a4c42;
+    }
+    .meta-fields {
+      display: flex;
+      gap: 4mm;
+      flex-wrap: wrap;
+    }
+    .meta-field strong {
+      color: #2f231b;
+    }
+    .meta-val {
+      display: inline-block;
+      min-width: 17mm;
+      border-bottom: 0.3mm dotted #9c886a;
+      padding: 0 1mm;
+      font-weight: 700;
+      color: #3a1d14;
+    }
+    .lbl-sign {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 10.5pt;
+      font-weight: 700;
+      font-style: italic;
+      color: #6b4b16;
+      white-space: nowrap;
+    }
+
+    /* ============================================================
+       PAGE 2: 4x OZDOBNÉ PÁSKY KOLEM SKLENICE / PŘES VÍČKO (275 × 44 mm)
+       ============================================================ */
+    .sheet-strips {
+      padding: 8mm 11mm;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 5.5mm;
+    }
+
+    .strip {
+      width: 275mm;
+      height: 44mm;
+      border: 0.35mm dashed #b4a386;
+      border-radius: 2.5mm;
+      padding: 1.8mm;
+      background: var(--cream);
+      display: flex;
+      position: relative;
+    }
+
+    .strip-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: 1.8mm;
+      display: grid;
+      grid-template-columns: 62mm 1fr 62mm;
+      align-items: center;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .theme-herm .strip-inner {
+      border: 0.75mm solid var(--herm-dark);
+      background: linear-gradient(90deg, #163d2d 0%, #1d4f3a 22.5%, #fcf8ef 22.6%, #fcf8ef 77.4%, #1d4f3a 77.5%, #163d2d 100%);
+    }
+    .theme-roma .strip-inner {
+      border: 0.75mm solid var(--roma-dark);
+      background: linear-gradient(90deg, #5b1323 0%, #741a2e 22.5%, #fcf8ef 22.6%, #fcf8ef 77.4%, #741a2e 77.5%, #5b1323 100%);
+    }
+
+    .strip-wing {
+      height: 100%;
+      padding: 2.5mm 4mm;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 3mm;
+      color: #f6e4bc;
+      position: relative;
+    }
+    .strip-wing-left { border-right: 0.7mm solid var(--gold); }
+    .strip-wing-right { border-left: 0.7mm solid var(--gold); }
+
+    .wing-txt {
+      font-size: 7pt;
+      line-height: 1.38;
+      color: #f7e9c7;
+    }
+    .wing-txt strong {
+      display: block;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 11pt;
+      letter-spacing: 0.03em;
+      color: #ffffff;
+      margin-bottom: 0.5mm;
+    }
+
+    .strip-center {
+      padding: 2mm 5mm;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4.5mm;
+      height: calc(100% - 3mm);
+      border-top: 0.4mm solid var(--gold);
+      border-bottom: 0.4mm solid var(--gold);
+      margin: 1.5mm 0;
+    }
+
+    .strip-icon {
+      width: 25mm;
+      height: 25mm;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 0.55mm solid var(--gold);
+      background: var(--cream);
+      flex-shrink: 0;
+    }
+    .strip-icon img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+    .strip-text {
+      text-align: center;
+      flex: 1;
+    }
+    .strip-tag {
+      font-size: 6.4pt;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #8c6623;
+      margin-bottom: 0.4mm;
+    }
+    .strip-title {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 20pt;
+      font-weight: 700;
+      line-height: 0.96;
+      margin: 0 0 1mm;
+    }
+    .theme-herm .strip-title { color: var(--herm-dark); }
+    .theme-roma .strip-title { color: var(--roma-dark); }
+
+    .strip-wish {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 10.6pt;
+      font-style: italic;
+      font-weight: 600;
+      color: #362519;
+      margin: 0 0 1mm;
+      line-height: 1.18;
+    }
+    .strip-sub {
+      font-size: 6.8pt;
+      color: var(--ink-soft);
+    }
+
+    /* ============================================================
+       PAGE 3: 6x KULATÉ PEČETĚ NA VÍČKA (Ø 70 mm)
+       ============================================================ */
+    .sheet-lids {
+      padding: 14mm 20mm;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      grid-template-rows: repeat(2, 1fr);
+      place-items: center;
+      gap: 10mm;
+    }
+
+    .lid {
+      width: 72mm;
+      height: 72mm;
+      border-radius: 50%;
+      border: 0.35mm dashed #b4a386;
+      padding: 2.2mm;
+      background: var(--cream);
+      display: flex;
+    }
+    .lid-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      padding: 5mm 6mm;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 1.3mm;
+    }
+    .theme-herm .lid-inner {
+      border: 1mm solid var(--herm-dark);
+      box-shadow: inset 0 0 0 1.4mm var(--cream), inset 0 0 0 1.8mm var(--gold);
+      background: radial-gradient(circle, #ffffff 0%, #eef5f0 100%);
+    }
+    .theme-roma .lid-inner {
+      border: 1mm solid var(--roma-dark);
+      box-shadow: inset 0 0 0 1.4mm var(--cream), inset 0 0 0 1.8mm var(--gold);
+      background: radial-gradient(circle, #ffffff 0%, #faf0f1 100%);
+    }
+    .lid-art {
+      width: 22mm;
+      height: 22mm;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 0.5mm solid var(--gold);
+      background: var(--cream);
+      flex-shrink: 0;
+    }
+    .lid-art img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .lid-title {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 14.5pt;
+      font-weight: 700;
+      line-height: 1;
+      margin: 0;
+    }
+    .theme-herm .lid-title { color: var(--herm-dark); }
+    .theme-roma .lid-title { color: var(--roma-dark); }
+    .lid-wish {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-style: italic;
+      font-size: 8.8pt;
+      line-height: 1.18;
+      color: #3a271c;
+      margin: 0;
+    }
+    .lid-date {
+      font-size: 6.6pt;
+      color: #6b5848;
+      margin-top: 0.5mm;
+    }
+  </style>
+</head>
+<body>
+  <!-- SCREEN-ONLY TOOLBAR -->
+  <div class="toolbar no-print">
+    <div class="toolbar-left">
+      <span class="toolbar-title">🎄 Vánoční etikety na nakládané sýry</span>
+      <label>Naloženo: <input id="inp-made" type="text" placeholder="např. 22. 12. 2026" /></label>
+      <label>K jídlu od: <input id="inp-ready" type="text" placeholder="např. 26. 12. 2026" /></label>
+      <label>Podpis: <input id="inp-sign" type="text" value="S láskou k Vánocům ✨" /></label>
+    </div>
+    <button class="btn-print" type="button" onclick="window.print()">🖨️ Vytisknout / Uložit PDF (A4 na šířku)</button>
+  </div>
+
+  <div class="screen-note no-print">
+    <span><strong>Tisk:</strong> Formát <strong>A4 na šířku</strong>, měřítko <strong>100 % (Skutečná velikost)</strong>, bez okrajů.</span>
+    <span><strong>Strana 1:</strong> 4× etiketa poloviční A5 (137 × 95 mm) · <strong>Strana 2:</strong> 4× ozdobný pásek kolem sklenice (275 × 44 mm) · <strong>Strana 3:</strong> 6× kulatá pečeť na víčko (Ø 72 mm)</span>
+  </div>
+
+  <!-- Hidden reusable vector artwork symbols -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <!-- SMALL HOLLY SPRIG FOR STRIP WINGS -->
+      <symbol id="holly-sprig" viewBox="0 0 60 60">
+        <path d="M12 42 Q28 30 48 18" fill="none" stroke="#d9b25f" stroke-width="2" stroke-linecap="round"/>
+        <path d="M18 37 Q16 24 28 24 Q27 35 18 37 Z" fill="#3c7d5c" stroke="#d9b25f" stroke-width="1"/>
+        <path d="M31 28 Q32 15 44 16 Q42 27 31 28 Z" fill="#3c7d5c" stroke="#d9b25f" stroke-width="1"/>
+        <path d="M26 35 Q39 36 42 46 Q30 46 26 35 Z" fill="#3c7d5c" stroke="#d9b25f" stroke-width="1"/>
+        <circle cx="28" cy="34" r="3.5" fill="#c9293d"/>
+        <circle cx="34" cy="31" r="3.5" fill="#df364b"/>
+        <circle cx="32" cy="38" r="3.2" fill="#a81d2f"/>
+      </symbol>
+    </defs>
+  </svg>
+
+  <!-- ============================================================
+       STRANA 1: 4× POLOVIČNÍ A5 (137 × 95 mm) ETIKETY (2× HERMELÍN, 2× ROMADUR)
+       ============================================================ -->
+  <section class="sheet sheet-a6">
+    <!-- 1. HERMELÍN -->
+    <article class="label-a6 theme-herm">
+      <div class="label-inner">
+        <span class="corner c-tl">✦</span><span class="corner c-tr">✦</span>
+        <span class="corner c-bl">✦</span><span class="corner c-br">✦</span>
+
+        <div class="lbl-top">
+          <span class="lbl-kicker">🎄 Domácí vánoční speciál</span>
+          <span class="lbl-year">Poctivá ruční práce</span>
+        </div>
+
+        <div class="lbl-main">
+          <div class="art-medallion">
+            <img src="../assets/hermelin-art.jpg" alt="Nakládaný Hermelín" />
+          </div>
+          <div class="lbl-copy">
+            <h2 class="lbl-title">Nakládaný Hermelín</h2>
+            <p class="lbl-wish">„S láskou dělaný — pro vaše dobré chutě, milou náladu a pravou sváteční pohodu.“</p>
+            <p class="lbl-note">
+              <strong>Uvnitř čeká:</strong> vyzrálý hermelín, cibulka, česnek, bylinky, koření a poctivá kapka lásky.
+              Nejlépe chutná s čerstvým chlebem, dobrým pitím a v té nejlepší společnosti!
+            </p>
+          </div>
+        </div>
+
+        <div class="lbl-bottom">
+          <div class="meta-fields">
+            <span class="meta-field"><strong>Naloženo:</strong> <span class="meta-val js-made"></span></span>
+            <span class="meta-field"><strong>K jídlu od:</strong> <span class="meta-val js-ready"></span></span>
+          </div>
+          <span class="lbl-sign js-sign">S láskou k Vánocům ✨</span>
+        </div>
+      </div>
+    </article>
+
+    <!-- 2. ROMADUR -->
+    <article class="label-a6 theme-roma">
+      <div class="label-inner">
+        <span class="corner c-tl">✦</span><span class="corner c-tr">✦</span>
+        <span class="corner c-bl">✦</span><span class="corner c-br">✦</span>
+
+        <div class="lbl-top">
+          <span class="lbl-kicker">🎄 Vánoční speciál pro fajnšmekry</span>
+          <span class="lbl-year">Silná vůně · Božská chuť</span>
+        </div>
+
+        <div class="lbl-main">
+          <div class="art-medallion">
+            <img src="../assets/romadur-art.jpg" alt="Nakládaný Romadur" />
+          </div>
+          <div class="lbl-copy">
+            <h2 class="lbl-title">Nakládaný Romadur</h2>
+            <p class="lbl-wish">„S láskou dělaný — pro vaše dobré chutě, milou náladu a pravou sváteční pohodu.“</p>
+            <p class="lbl-note">
+              <strong>Uvnitř čeká:</strong> vyzrálý romadur, cibulka, česnek, feferonka a voňavé koření.
+              Otevírejte s úsměvem a dobrým pivem či vínem — odměnou je chuť, na kterou se nezapomíná!
+            </p>
+          </div>
+        </div>
+
+        <div class="lbl-bottom">
+          <div class="meta-fields">
+            <span class="meta-field"><strong>Naloženo:</strong> <span class="meta-val js-made"></span></span>
+            <span class="meta-field"><strong>K jídlu od:</strong> <span class="meta-val js-ready"></span></span>
+          </div>
+          <span class="lbl-sign js-sign">S láskou k Vánocům ✨</span>
+        </div>
+      </div>
+    </article>
+
+    <!-- 3. HERMELÍN (2. KUS) -->
+    <article class="label-a6 theme-herm">
+      <div class="label-inner">
+        <span class="corner c-tl">✦</span><span class="corner c-tr">✦</span>
+        <span class="corner c-bl">✦</span><span class="corner c-br">✦</span>
+
+        <div class="lbl-top">
+          <span class="lbl-kicker">🎄 Domácí vánoční speciál</span>
+          <span class="lbl-year">Poctivá ruční práce</span>
+        </div>
+
+        <div class="lbl-main">
+          <div class="art-medallion">
+            <img src="../assets/hermelin-art.jpg" alt="Nakládaný Hermelín" />
+          </div>
+          <div class="lbl-copy">
+            <h2 class="lbl-title">Nakládaný Hermelín</h2>
+            <p class="lbl-wish">„S láskou dělaný — pro vaše dobré chutě, milou náladu a pravou sváteční pohodu.“</p>
+            <p class="lbl-note">
+              <strong>Uvnitř čeká:</strong> vyzrálý hermelín, cibulka, česnek, bylinky, koření a poctivá kapka lásky.
+              Nejlépe chutná s čerstvým chlebem, dobrým pitím a v té nejlepší společnosti!
+            </p>
+          </div>
+        </div>
+
+        <div class="lbl-bottom">
+          <div class="meta-fields">
+            <span class="meta-field"><strong>Naloženo:</strong> <span class="meta-val js-made"></span></span>
+            <span class="meta-field"><strong>K jídlu od:</strong> <span class="meta-val js-ready"></span></span>
+          </div>
+          <span class="lbl-sign js-sign">S láskou k Vánocům ✨</span>
+        </div>
+      </div>
+    </article>
+
+    <!-- 4. ROMADUR (2. KUS) -->
+    <article class="label-a6 theme-roma">
+      <div class="label-inner">
+        <span class="corner c-tl">✦</span><span class="corner c-tr">✦</span>
+        <span class="corner c-bl">✦</span><span class="corner c-br">✦</span>
+
+        <div class="lbl-top">
+          <span class="lbl-kicker">🎄 Vánoční speciál pro fajnšmekry</span>
+          <span class="lbl-year">Silná vůně · Božská chuť</span>
+        </div>
+
+        <div class="lbl-main">
+          <div class="art-medallion">
+            <img src="../assets/romadur-art.jpg" alt="Nakládaný Romadur" />
+          </div>
+          <div class="lbl-copy">
+            <h2 class="lbl-title">Nakládaný Romadur</h2>
+            <p class="lbl-wish">„S láskou dělaný — pro vaše dobré chutě, milou náladu a pravou sváteční pohodu.“</p>
+            <p class="lbl-note">
+              <strong>Uvnitř čeká:</strong> vyzrálý romadur, cibulka, česnek, feferonka a voňavé koření.
+              Otevírejte s úsměvem a dobrým pivem či vínem — odměnou je chuť, na kterou se nezapomíná!
+            </p>
+          </div>
+        </div>
+
+        <div class="lbl-bottom">
+          <div class="meta-fields">
+            <span class="meta-field"><strong>Naloženo:</strong> <span class="meta-val js-made"></span></span>
+            <span class="meta-field"><strong>K jídlu od:</strong> <span class="meta-val js-ready"></span></span>
+          </div>
+          <span class="lbl-sign js-sign">S láskou k Vánocům ✨</span>
+        </div>
+      </div>
+    </article>
+  </section>
+
+  <!-- ============================================================
+       STRANA 2: 4× OZDOBNÉ PÁSKY KOLEM SKLENICE / PŘES VÍČKO (275 × 44 mm)
+       ============================================================ -->
+  <section class="sheet sheet-strips">
+    <!-- PÁSEK 1: HERMELÍN -->
+    <div class="strip theme-herm">
+      <div class="strip-inner">
+        <div class="strip-wing strip-wing-left">
+          <svg width="26" height="26"><use href="#holly-sprig" /></svg>
+          <div class="wing-txt">
+            <strong>Domácí nakládaný</strong>
+            Hermelín, cibulka, česnek,<br />bylinky, koření &amp; láska
+          </div>
+        </div>
+        <div class="strip-center">
+          <div class="strip-icon"><img src="../assets/hermelin-art.jpg" alt="Nakládaný Hermelín" /></div>
+          <div class="strip-text">
+            <div class="strip-tag">✦ Vánoční speciál ✦</div>
+            <h2 class="strip-title">Nakládaný Hermelín</h2>
+            <p class="strip-wish">„S láskou dělaný — pro vaše dobré chutě, milou náladu a sváteční pohodu.“</p>
+            <div class="strip-sub">Naloženo: <span class="meta-val js-made"></span> &nbsp;·&nbsp; K jídlu od: <span class="meta-val js-ready"></span></div>
+          </div>
+        </div>
+        <div class="strip-wing strip-wing-right">
+          <div class="wing-txt" style="text-align:right;">
+            <strong class="js-sign">S láskou k Vánocům ✨</strong>
+            Uchovávejte v chladu.<br />Dobrou chuť!
+          </div>
+          <svg width="26" height="26"><use href="#holly-sprig" /></svg>
+        </div>
+      </div>
+    </div>
+
+    <!-- PÁSEK 2: ROMADUR -->
+    <div class="strip theme-roma">
+      <div class="strip-inner">
+        <div class="strip-wing strip-wing-left">
+          <svg width="26" height="26"><use href="#holly-sprig" /></svg>
+          <div class="wing-txt">
+            <strong>Pro pravé fajnšmekry</strong>
+            Romadur, cibulka, česnek,<br />feferonka, koření &amp; láska
+          </div>
+        </div>
+        <div class="strip-center">
+          <div class="strip-icon"><img src="../assets/romadur-art.jpg" alt="Nakládaný Romadur" /></div>
+          <div class="strip-text">
+            <div class="strip-tag">✦ Vánoční speciál ✦</div>
+            <h2 class="strip-title">Nakládaný Romadur</h2>
+            <p class="strip-wish">„S láskou dělaný — pro vaše dobré chutě, milou náladu a sváteční pohodu.“</p>
+            <div class="strip-sub">Naloženo: <span class="meta-val js-made"></span> &nbsp;·&nbsp; K jídlu od: <span class="meta-val js-ready"></span></div>
+          </div>
+        </div>
+        <div class="strip-wing strip-wing-right">
+          <div class="wing-txt" style="text-align:right;">
+            <strong class="js-sign">S láskou k Vánocům ✨</strong>
+            Silná vůně, božská chuť.<br />Dobrou chuť!
+          </div>
+          <svg width="26" height="26"><use href="#holly-sprig" /></svg>
+        </div>
+      </div>
+    </div>
+
+    <!-- PÁSEK 3: HERMELÍN (2. KUS) -->
+    <div class="strip theme-herm">
+      <div class="strip-inner">
+        <div class="strip-wing strip-wing-left">
+          <svg width="26" height="26"><use href="#holly-sprig" /></svg>
+          <div class="wing-txt">
+            <strong>Domácí nakládaný</strong>
+            Hermelín, cibulka, česnek,<br />bylinky, koření &amp; láska
+          </div>
+        </div>
+        <div class="strip-center">
+          <div class="strip-icon"><img src="../assets/hermelin-art.jpg" alt="Nakládaný Hermelín" /></div>
+          <div class="strip-text">
+            <div class="strip-tag">✦ Vánoční speciál ✦</div>
+            <h2 class="strip-title">Nakládaný Hermelín</h2>
+            <p class="strip-wish">„S láskou dělaný — pro vaše dobré chutě, milou náladu a sváteční pohodu.“</p>
+            <div class="strip-sub">Naloženo: <span class="meta-val js-made"></span> &nbsp;·&nbsp; K jídlu od: <span class="meta-val js-ready"></span></div>
+          </div>
+        </div>
+        <div class="strip-wing strip-wing-right">
+          <div class="wing-txt" style="text-align:right;">
+            <strong class="js-sign">S láskou k Vánocům ✨</strong>
+            Uchovávejte v chladu.<br />Dobrou chuť!
+          </div>
+          <svg width="26" height="26"><use href="#holly-sprig" /></svg>
+        </div>
+      </div>
+    </div>
+
+    <!-- PÁSEK 4: ROMADUR (2. KUS) -->
+    <div class="strip theme-roma">
+      <div class="strip-inner">
+        <div class="strip-wing strip-wing-left">
+          <svg width="26" height="26"><use href="#holly-sprig" /></svg>
+          <div class="wing-txt">
+            <strong>Pro pravé fajnšmekry</strong>
+            Romadur, cibulka, česnek,<br />feferonka, koření &amp; láska
+          </div>
+        </div>
+        <div class="strip-center">
+          <div class="strip-icon"><img src="../assets/romadur-art.jpg" alt="Nakládaný Romadur" /></div>
+          <div class="strip-text">
+            <div class="strip-tag">✦ Vánoční speciál ✦</div>
+            <h2 class="strip-title">Nakládaný Romadur</h2>
+            <p class="strip-wish">„S láskou dělaný — pro vaše dobré chutě, milou náladu a sváteční pohodu.“</p>
+            <div class="strip-sub">Naloženo: <span class="meta-val js-made"></span> &nbsp;·&nbsp; K jídlu od: <span class="meta-val js-ready"></span></div>
+          </div>
+        </div>
+        <div class="strip-wing strip-wing-right">
+          <div class="wing-txt" style="text-align:right;">
+            <strong class="js-sign">S láskou k Vánocům ✨</strong>
+            Silná vůně, božská chuť.<br />Dobrou chuť!
+          </div>
+          <svg width="26" height="26"><use href="#holly-sprig" /></svg>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       STRANA 3: 6× KULATÉ PEČETĚ NA VÍČKA (Ø 72 mm)
+       ============================================================ -->
+  <section class="sheet sheet-lids">
+    <div class="lid theme-herm">
+      <div class="lid-inner">
+        <div class="lid-art"><img src="../assets/hermelin-art.jpg" alt="Nakládaný Hermelín" /></div>
+        <h3 class="lid-title">Nakládaný<br />Hermelín</h3>
+        <p class="lid-wish">S láskou dělaný pro vaše dobré chutě &amp; sváteční pohodu</p>
+        <div class="lid-date js-sign">S láskou k Vánocům ✨</div>
+      </div>
+    </div>
+    <div class="lid theme-herm">
+      <div class="lid-inner">
+        <div class="lid-art"><img src="../assets/hermelin-art.jpg" alt="Nakládaný Hermelín" /></div>
+        <h3 class="lid-title">Nakládaný<br />Hermelín</h3>
+        <p class="lid-wish">S láskou dělaný pro vaše dobré chutě &amp; sváteční pohodu</p>
+        <div class="lid-date js-sign">S láskou k Vánocům ✨</div>
+      </div>
+    </div>
+    <div class="lid theme-herm">
+      <div class="lid-inner">
+        <div class="lid-art"><img src="../assets/hermelin-art.jpg" alt="Nakládaný Hermelín" /></div>
+        <h3 class="lid-title">Nakládaný<br />Hermelín</h3>
+        <p class="lid-wish">S láskou dělaný pro vaše dobré chutě &amp; sváteční pohodu</p>
+        <div class="lid-date js-sign">S láskou k Vánocům ✨</div>
+      </div>
+    </div>
+
+    <div class="lid theme-roma">
+      <div class="lid-inner">
+        <div class="lid-art"><img src="../assets/romadur-art.jpg" alt="Nakládaný Romadur" /></div>
+        <h3 class="lid-title">Nakládaný<br />Romadur</h3>
+        <p class="lid-wish">S láskou dělaný pro vaše dobré chutě &amp; sváteční pohodu</p>
+        <div class="lid-date js-sign">S láskou k Vánocům ✨</div>
+      </div>
+    </div>
+    <div class="lid theme-roma">
+      <div class="lid-inner">
+        <div class="lid-art"><img src="../assets/romadur-art.jpg" alt="Nakládaný Romadur" /></div>
+        <h3 class="lid-title">Nakládaný<br />Romadur</h3>
+        <p class="lid-wish">S láskou dělaný pro vaše dobré chutě &amp; sváteční pohodu</p>
+        <div class="lid-date js-sign">S láskou k Vánocům ✨</div>
+      </div>
+    </div>
+    <div class="lid theme-roma">
+      <div class="lid-inner">
+        <div class="lid-art"><img src="../assets/romadur-art.jpg" alt="Nakládaný Romadur" /></div>
+        <h3 class="lid-title">Nakládaný<br />Romadur</h3>
+        <p class="lid-wish">S láskou dělaný pro vaše dobré chutě &amp; sváteční pohodu</p>
+        <div class="lid-date js-sign">S láskou k Vánocům ✨</div>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    (function () {
+      const bind = (inputId, selector, fallback) => {
+        const inp = document.getElementById(inputId);
+        const update = () => {
+          const val = inp.value.trim();
+          document.querySelectorAll(selector).forEach((el) => {
+            el.textContent = val || fallback;
+          });
+        };
+        inp.addEventListener('input', update);
+        update();
+      };
+      bind('inp-made', '.js-made', '');
+      bind('inp-ready', '.js-ready', '');
+      bind('inp-sign', '.js-sign', 'S láskou k Vánocům ✨');
+    })();
+  </script>
+</body>
+</html>
